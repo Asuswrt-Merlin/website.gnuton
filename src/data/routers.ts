@@ -128,7 +128,10 @@ export const routers: RouterModel[] = [
     name: 'RT-BE82U',
     branch: '3006',
     image: 'rt-be82u.png',
-    assetPrefix: 'RT-BE82U_',
+    // RT-BE82U owners should flash the RT-BE82M image; see the
+    // 3006.102.9_1-gnuton1 changelog note.
+    assetPrefix: 'RT-BE82M_',
+    note: 'Use the RT-BE82M firmware instead.',
     asusUrl:
       'https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-be82u/',
   },
