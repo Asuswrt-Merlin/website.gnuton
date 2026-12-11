@@ -89,7 +89,7 @@ export const changelogReleases: ChangelogRelease[] = snapshot.releases
 export const newReleaseTags = selectNewReleaseTags(changelogReleases);
 
 export const isNewRelease = (release: ChangelogRelease): boolean =>
-  release.branch !== 'legacy' && newReleaseTags.has(release.tag);
+  release.branch !== 'legacy' && newReleaseTags.has(`${release.branch}:${release.tag}`);
 
 export const changelogReleasesFor = (branch: ChangelogBranch): ChangelogRelease[] =>
   changelogReleases.filter((release) => release.branch === branch);

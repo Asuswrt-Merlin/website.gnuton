@@ -22,13 +22,29 @@ export interface ReleaseRecencyItem {
 }
 
 /**
+ * Deterministic natural ordering for tags: numeric segments compare by value,
+ * so `_10` sorts after `_9` and `102.10` after `102.9`.
+ */
+export const TAG_COLLATOR = new Intl.Collator('en', {
+  numeric: true,
+  sensitivity: 'base',
+});
+
+export function compareTags(first: string, second: string): number {
+  return TAG_COLLATOR.compare(first, second);
+}
+
+/**
  * Select the newest stable and the newest pre-release of every current-line
  * branch (legacy builds never qualify). Both channels are marked
  * independently: a newer stable does not hide the latest pre-release.
  *
- * Equal publication timestamps tie-break by the lexicographically greater tag
- * so the result is deterministic. Invalid dates are skipped before the channel
- * comparison, so a broken first entry cannot win a channel.
+ * Equal publication timestamps tie-break by natural tag order so the result is
+ * deterministic. Invalid dates are skipped before the channel comparison, so a
+ * broken first entry cannot win a channel.
+ *
+ * The returned Set is keyed by `${branch}:${tag}` so the same tag published in
+ * two different firmware lines cannot mark the wrong branch.
  */
 export function selectNewReleaseTags(
   releases: readonly ReleaseRecencyItem[],
@@ -49,7 +65,7 @@ export function selectNewReleaseTags(
     if (
       !current ||
       published > currentPublished ||
-      (published === currentPublished && release.tag > current.tag)
+      (published === currentPublished && compareTags(release.tag, current.tag) > 0)
     ) {
       latest.set(key, release);
     }
@@ -57,7 +73,9 @@ export function selectNewReleaseTags(
 
   const tags = new Set<string>();
   for (const release of latest.values()) {
-    if (isWithinDays(release.publishedAt, windowDays, now)) tags.add(release.tag);
+    if (isWithinDays(release.publishedAt, windowDays, now)) {
+      tags.add(`${release.branch}:${release.tag}`);
+    }
   }
   return tags;
 }

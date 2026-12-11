@@ -10,18 +10,27 @@
 /**
  * Pick the newest published release across the given current-line branches.
  * Invalid dates are ignored; a release from a legacy or unknown branch never
- * wins.
+ * wins. Equal timestamps tie-break by natural tag order (`_10` after `_9`,
+ * `102.10` after `102.9`) so the result is deterministic.
  *
- * @param {ReadonlyArray<{branch: string, publishedAt: string}>} releases
+ * @param {ReadonlyArray<{tag: string, branch: string, publishedAt: string}>} releases
  * @param {ReadonlySet<string>} branches
  */
 export function selectLatestRelease(releases, branches) {
+  const tags = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
   let latest = null;
   for (const release of releases) {
     if (!branches.has(release.branch)) continue;
     const published = Date.parse(release.publishedAt);
     if (Number.isNaN(published)) continue;
-    if (!latest || published > Date.parse(latest.publishedAt)) latest = release;
+    const latestPublished = latest ? Date.parse(latest.publishedAt) : Number.NaN;
+    if (
+      !latest ||
+      published > latestPublished ||
+      (published === latestPublished && tags.compare(release.tag, latest.tag) > 0)
+    ) {
+      latest = release;
+    }
   }
   return latest;
 }

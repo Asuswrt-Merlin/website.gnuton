@@ -73,3 +73,29 @@ test('newest across 3006 and 3004 wins', () => {
 
   assert.equal(latest?.tag, '3004.388.10_1-gnuton1');
 });
+
+test('equal timestamps tie-break natural tag order for _10 vs _9', () => {
+  const publishedAt = '2026-11-20T00:00:00Z';
+  const latest = selectLatestRelease(
+    [
+      release('3006.102.9_9-gnuton1', publishedAt),
+      release('3006.102.9_10-gnuton1', publishedAt),
+    ],
+    BRANCHES,
+  );
+
+  assert.equal(latest?.tag, '3006.102.9_10-gnuton1');
+});
+
+test('equal timestamps tie-break natural tag order for 102.10 vs 102.9', () => {
+  const publishedAt = '2026-11-20T00:00:00Z';
+  const latest = selectLatestRelease(
+    [
+      release('3006.102.10_1-gnuton1', publishedAt),
+      release('3006.102.9_1-gnuton1', publishedAt),
+    ],
+    BRANCHES,
+  );
+
+  assert.equal(latest?.tag, '3006.102.10_1-gnuton1');
+});

@@ -1447,8 +1447,13 @@ html:has(dialog.gm-firmware-dialog[open]) {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   pointer-events: none;
+}
+
+// Uppercase only the visible label: text-transform is reflected in Chrome's
+// accessible name, and the screen-reader text must stay "New model".
+.gm-router-ribbon-label {
+  text-transform: uppercase;
 }
 
 /* --------------------------- Branch cards ------------------------------ */

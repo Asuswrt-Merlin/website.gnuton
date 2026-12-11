@@ -8,6 +8,7 @@ import {
 
 const NOW = Date.parse('2026-12-11T12:00:00Z');
 const daysAgo = (days) => new Date(NOW - days * DAY_MS).toISOString();
+const key = (branch, tag) => `${branch}:${tag}`;
 
 const release = (tag, publishedAt, branch = '3006', prerelease = false) => ({
   tag,
@@ -33,12 +34,12 @@ test('latest stable and latest pre-release per branch are selected', () => {
   assert.deepEqual(
     [...tags].sort(),
     [
-      '3004.388.10_1-gnuton1',
-      '3004.388.10_1-gnuton1_beta1',
-      '3006.102.10_1-gnuton1_beta1',
-      '3006.102.9_1-gnuton1',
-      '386.14_2',
-    ],
+      key('3004', '3004.388.10_1-gnuton1'),
+      key('3004', '3004.388.10_1-gnuton1_beta1'),
+      key('3006', '3006.102.10_1-gnuton1_beta1'),
+      key('3006', '3006.102.9_1-gnuton1'),
+      key('386', '386.14_2'),
+    ].sort(),
   );
 });
 
@@ -51,22 +52,51 @@ test('legacy branch is ignored', () => {
     NOW,
   );
 
-  assert.equal(tags.has('384.19'), false);
-  assert.equal(tags.has('386.14_2'), true);
+  assert.equal(tags.has(key('legacy', '384.19')), false);
+  assert.equal(tags.has(key('386', '386.14_2')), true);
 });
 
-test('equal publishedAt tie-breaks on the lexicographically greater tag', () => {
+test('equal publishedAt tie-breaks natural tag order for _10 vs _9', () => {
   const publishedAt = daysAgo(3);
   const tags = selectNewReleaseTags(
     [
-      release('3006.102.9_1-gnuton1', publishedAt),
-      release('3006.102.9_2-gnuton1', publishedAt),
+      release('3006.102.9_9-gnuton1', publishedAt),
+      release('3006.102.9_10-gnuton1', publishedAt),
     ],
     NOW,
   );
 
-  assert.equal(tags.has('3006.102.9_2-gnuton1'), true);
-  assert.equal(tags.has('3006.102.9_1-gnuton1'), false);
+  assert.equal(tags.has(key('3006', '3006.102.9_10-gnuton1')), true);
+  assert.equal(tags.has(key('3006', '3006.102.9_9-gnuton1')), false);
+});
+
+test('equal publishedAt tie-breaks natural tag order for 102.10 vs 102.9', () => {
+  const publishedAt = daysAgo(3);
+  const tags = selectNewReleaseTags(
+    [
+      release('3006.102.10_1-gnuton1', publishedAt),
+      release('3006.102.9_1-gnuton1', publishedAt),
+    ],
+    NOW,
+  );
+
+  assert.equal(tags.has(key('3006', '3006.102.10_1-gnuton1')), true);
+  assert.equal(tags.has(key('3006', '3006.102.9_1-gnuton1')), false);
+});
+
+test('same tag in two branches only marks the intended branch', () => {
+  const tags = selectNewReleaseTags(
+    [
+      release('shared-tag', daysAgo(10), '3006'),
+      release('shared-tag', daysAgo(90), '3004'),
+      release('3004.388.10_1-gnuton1', daysAgo(5), '3004'),
+    ],
+    NOW,
+  );
+
+  assert.equal(tags.has(key('3006', 'shared-tag')), true);
+  assert.equal(tags.has(key('3004', 'shared-tag')), false);
+  assert.equal(tags.has(key('3004', '3004.388.10_1-gnuton1')), true);
 });
 
 test('the 60-day boundary excludes exactly at the window and includes just inside', () => {
@@ -79,8 +109,8 @@ test('the 60-day boundary excludes exactly at the window and includes just insid
     NOW,
   );
 
-  assert.equal(boundary.has('3006.boundary'), false);
-  assert.equal(inside.has('3006.inside'), true);
+  assert.equal(boundary.has(key('3006', '3006.boundary')), false);
+  assert.equal(inside.has(key('3006', '3006.inside')), true);
 });
 
 test('a pre-release older than the latest stable is still selected within the window', () => {
@@ -92,8 +122,8 @@ test('a pre-release older than the latest stable is still selected within the wi
     NOW,
   );
 
-  assert.equal(tags.has('3006.102.10_1-gnuton1'), true);
-  assert.equal(tags.has('3006.102.10_1-gnuton1_beta1'), true);
+  assert.equal(tags.has(key('3006', '3006.102.10_1-gnuton1')), true);
+  assert.equal(tags.has(key('3006', '3006.102.10_1-gnuton1_beta1')), true);
 });
 
 test('duplicate tags keep only the latest occurrence', () => {
@@ -105,7 +135,7 @@ test('duplicate tags keep only the latest occurrence', () => {
     NOW,
   );
 
-  assert.deepEqual([...tags], ['3006.102.9_1-gnuton1']);
+  assert.deepEqual([...tags], [key('3006', '3006.102.9_1-gnuton1')]);
 });
 
 test('an invalid date first in a channel is skipped and a later valid release wins', () => {
@@ -120,7 +150,7 @@ test('an invalid date first in a channel is skipped and a later valid release wi
   );
 
   assert.deepEqual([...tags].sort(), [
-    '3006.102.10_1-gnuton1_beta1',
-    '3006.102.9_1-gnuton1',
+    key('3006', '3006.102.10_1-gnuton1_beta1'),
+    key('3006', '3006.102.9_1-gnuton1'),
   ]);
 });
