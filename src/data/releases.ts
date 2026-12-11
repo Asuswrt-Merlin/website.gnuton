@@ -7,6 +7,7 @@
  * (`/changelog/3004/<tag>/`); older 384/388 builds are grouped as `legacy`.
  */
 import { marked } from 'marked';
+import { selectNewReleaseTags } from '../utils/recency';
 import snapshot from './github-releases.json';
 
 export type ChangelogBranch = '3006' | '3004' | '386' | 'legacy';
@@ -80,6 +81,15 @@ const normalizeRelease = (
 export const changelogReleases: ChangelogRelease[] = snapshot.releases
   .map(normalizeRelease)
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+
+/**
+ * Latest stable and latest pre-release of every current line, when published
+ * within the shared 60-day window. Both channels are marked independently.
+ */
+export const newReleaseTags = selectNewReleaseTags(changelogReleases);
+
+export const isNewRelease = (release: ChangelogRelease): boolean =>
+  release.branch !== 'legacy' && newReleaseTags.has(`${release.branch}:${release.tag}`);
 
 export const changelogReleasesFor = (branch: ChangelogBranch): ChangelogRelease[] =>
   changelogReleases.filter((release) => release.branch === branch);

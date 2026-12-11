@@ -5,9 +5,11 @@ import {
   changelogReleases,
   changelogReleasesFor,
   groupReleasesByYear,
+  isNewRelease,
 } from '../../data/releases';
 import { branchById, firmwareBranches } from '../../data/routers';
 import { formatReleaseDate } from '../../utils/date';
+import { RELEASE_WINDOW_DAYS } from '../../utils/recency';
 import { withBase } from '../../utils/url';
 
 const groups = [
@@ -40,6 +42,7 @@ const groups = [
 
 const stableCount = changelogReleases.filter((release) => !release.prerelease).length;
 const prereleaseCount = changelogReleases.length - stableCount;
+const newCount = changelogReleases.filter(isNewRelease).length;
 ---
 
 <BaseLayout
@@ -54,7 +57,17 @@ const prereleaseCount = changelogReleases.length - stableCount;
   >
     <p class="gm-changelog-hero-meta">
       {changelogReleases.length} releases · {stableCount} stable · {prereleaseCount} pre-release
+      {newCount > 0 && <> · {newCount} new</>}
     </p>
+    {
+      newCount > 0 && (
+        <p class="gm-changelog-new-legend">
+          <span class="gm-changelog-badge gm-changelog-badge--new">New</span> marks the latest
+          stable and the latest pre-release of each current line from the last{' '}
+          {RELEASE_WINDOW_DAYS} days.
+        </p>
+      )
+    }
     <nav class="gm-jump gm-jump--center" aria-label="Jump to a firmware line">
       <span class="gm-jump-label">Jump to</span>
       {
@@ -117,6 +130,9 @@ const prereleaseCount = changelogReleases.length - stableCount;
                           >
                             {release.prerelease ? 'Pre-release' : 'Stable'}
                           </span>
+                          {isNewRelease(release) && (
+                            <span class="gm-changelog-badge gm-changelog-badge--new">New</span>
+                          )}
                         </span>
                         <span class="gm-changelog-entry-arrow" aria-hidden="true">
                           →

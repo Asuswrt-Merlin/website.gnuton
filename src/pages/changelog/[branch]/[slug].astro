@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import {
   changelogReleases,
+  isNewRelease,
   renderReleaseNotes,
   type ChangelogRelease,
 } from '../../../data/releases';
@@ -76,6 +77,9 @@ const repositoryUrl = `https://github.com/${release.repository}`;
           >
             {release.prerelease ? 'Pre-release' : 'Stable'}
           </span>
+          {isNewRelease(release) && (
+            <span class="gm-changelog-badge gm-changelog-badge--new">New</span>
+          )}
         </p>
         <p class="gm-changelog-release-source">
           Source: <a href={repositoryUrl} target="_blank" rel="noopener">
