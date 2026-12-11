@@ -47,12 +47,17 @@ branch:
 
 4. **Add the model entry** to `src/data/routers.ts`. Follow the interface and keep entries
    grouped by branch. Required fields: `id`, `name`, `branch`, `image`, `assetPrefix`,
-   `asusUrl`. Optional: `aliases`, `assetExclude`, `badge` (`"New"`), `note`
-   (hardware/firmware warning shown on the card), `featured` (home-page showcase only).
-   `assetPrefix` is the prefix of the model's image inside the GitHub release assets;
-   aliases can differ from the card name (`RT-BE58M` uses `RT-BE58U_`). Use `assetExclude`
-   for alternate images such as `_V2_`, `_tuf_`, `_rog_` or `NO-DSL`.
-   Example:
+   `asusUrl`, plus `newSince: 'YYYY-MM-DD'` (today's date) for a newly supported catalogue
+   entry. Optional: `aliases`, `assetExclude`, `badge` (manual labels only, not `"New"`),
+   `note` (hardware/firmware warning shown on the card), `featured` (home-page showcase
+   only). `assetPrefix` is the prefix of the model's image inside the GitHub release
+   assets; aliases can differ from the card name (`RT-BE58M` uses `RT-BE58U_`). Use
+   `assetExclude` for alternate images such as `_V2_`, `_tuf_`, `_rog_` or `NO-DSL`.
+   `newSince` drives the automatic 90-day “New” corner ribbon (`NEW_MODEL_WINDOW_DAYS` in
+   the same file). Omit it for models that predate the current support wave, and do not
+   set `badge: "New"` — the automatic ribbon wins over a manual badge when both exist.
+   The ribbon expires on the next build after the window, not exactly at the calendar
+   boundary. Example:
    ```ts
    {
      id: 'rt-ax86u-pro',
@@ -60,6 +65,7 @@ branch:
      branch: '3004',
      image: 'rt-ax86u-pro.png',
      assetPrefix: 'RT-AX86U_PRO_',
+     newSince: '2026-11-19',
      asusUrl: 'https://www.asus.com/.../rt-ax86u-pro/',
    },
    ```
@@ -82,6 +88,9 @@ branch:
    Then inspect the model page and the home page with both themes and a narrow viewport.
    Confirm:
    - the PNG renders with transparency on the card;
+   - the NEW ribbon appears on the card, its “New model” text is exposed to screen
+     readers, and it stays above the image on hover; it disappears after the 90-day
+     window on the next build;
    - the ASUS link resolves;
    - the card shows the latest stable/beta version and the download dialog shows the
      release date, MD5, changelog and working download/GitHub buttons;

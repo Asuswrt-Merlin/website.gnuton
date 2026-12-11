@@ -2,19 +2,17 @@
 import { changelogPath, findChangelogRelease } from '../data/releases';
 import { branchById } from '../data/routers';
 import { githubStats } from '../data/stats';
+import { isWithinDays, RELEASE_WINDOW_DAYS } from '../utils/recency';
 import { withBase } from '../utils/url';
 
-// Only recent stable releases get the banner. A returning visitor who
-// dismissed it stays dismissed until a different release is published
+// Only recent stable or pre-release builds get the banner. A returning visitor
+// who dismissed it stays dismissed until a different release is published
 // (localStorage below), so a new release brings it back automatically.
-const BANNER_WINDOW_DAYS = 60;
-
 const release = githubStats.latestRelease;
-const publishedAt = release ? new Date(release.publishedAt) : null;
-const isRecent =
-  publishedAt !== null &&
-  !Number.isNaN(publishedAt.valueOf()) &&
-  Date.now() - publishedAt.valueOf() < BANNER_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+const isRecent = release
+  ? isWithinDays(release.publishedAt, RELEASE_WINDOW_DAYS)
+  : false;
+const isPrerelease = release?.prerelease === true;
 const branch = release?.branch ? branchById(release.branch) : null;
 const changelogRelease = release ? findChangelogRelease(release.tag) : null;
 const releaseHref = changelogRelease
@@ -28,11 +26,18 @@ const releaseHref = changelogRelease
       class="gm-release-banner"
       data-release-banner
       data-release-tag={release.tag}
-      aria-label="New firmware release"
+      aria-label={isPrerelease ? 'New firmware pre-release' : 'New firmware release'}
     >
       <div class="container gm-release-banner-inner">
         <p class="gm-release-banner-text">
-          <span class="gm-release-banner-label">New release</span>
+          <span
+            class:list={[
+              'gm-release-banner-label',
+              { 'gm-release-banner-label--pre': isPrerelease },
+            ]}
+          >
+            {isPrerelease ? 'New pre-release' : 'New release'}
+          </span>
           <span>
             <strong>{release.tag}</strong>
             {branch ? ` for ${branch.name}` : ''} is available.

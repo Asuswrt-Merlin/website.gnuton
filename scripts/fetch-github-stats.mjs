@@ -33,6 +33,7 @@ import {
   parseMd5,
   validateFirmwareManifest,
 } from './lib/firmware-contract.mjs';
+import { selectLatestRelease } from './lib/release-selection.mjs';
 
 const REPOSITORY = 'Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton';
 const WIFI7_REPOSITORY = 'Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton';
@@ -468,7 +469,9 @@ async function main() {
       );
     }
 
-    const latestStable = currentLineReleases.find((release) => !release.prerelease) ?? null;
+    // The banner shows the newest current-line release whether it is stable or
+    // a pre-release. Per-branch card selection stays on `latestFor()`.
+    const latestRelease = selectLatestRelease(allReleases, CURRENT_BRANCHES);
     const generatedAt = new Date().toISOString();
     const summary = summarizeReleases(allReleases);
 
@@ -480,14 +483,15 @@ async function main() {
       // Count the deduplicated changelog set so the home-page tile and
       // /changelog stay in agreement when a release exists in only one repo.
       releases: allReleases.length,
-      latestRelease: latestStable
+      latestRelease: latestRelease
         ? {
-            tag: latestStable.tag,
-            name: latestStable.name,
-            url: latestStable.url,
-            publishedAt: latestStable.publishedAt,
-            repository: latestStable.repository,
-            branch: latestStable.branch,
+            tag: latestRelease.tag,
+            name: latestRelease.name,
+            url: latestRelease.url,
+            publishedAt: latestRelease.publishedAt,
+            repository: latestRelease.repository,
+            branch: latestRelease.branch,
+            prerelease: latestRelease.prerelease,
           }
         : null,
     };

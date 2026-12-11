@@ -1,7 +1,7 @@
 ---
 import { firmwareForRouter } from '../data/firmware';
 import type { RouterModel } from '../data/routers';
-import { branchById } from '../data/routers';
+import { branchById, isNewModel } from '../data/routers';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 const { router } = Astro.props;
 const branch = branchById(router.branch);
 const firmware = firmwareForRouter(router);
+const isNew = isNewModel(router);
 const searchText = [
   router.name,
   ...(router.aliases ?? []),
@@ -23,7 +24,16 @@ const searchText = [
 <article class="card gm-card gm-router-card" data-router-card data-search={searchText}>
   <div class="gm-router-media">
     <span class="gm-chip">{branch.name}</span>
-    {router.badge && <span class="gm-badge">{router.badge}</span>}
+    {
+      isNew ? (
+        <span class="gm-router-ribbon">
+          <span aria-hidden="true">New</span>
+          <span class="is-sr-only">New model</span>
+        </span>
+      ) : (
+        router.badge && <span class="gm-badge">{router.badge}</span>
+      )
+    }
     <img
       src={withBase(`/images/routers/${router.image}`)}
       alt={`ASUS ${router.name} router`}

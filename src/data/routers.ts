@@ -10,6 +10,7 @@
  *
  * Adding a model? Use the "add-router-model" skill in .opencode/skills.
  */
+import { isWithinDays } from '../utils/recency';
 import { site } from './site';
 
 export type BranchId = '3006' | '3004' | '386';
@@ -49,12 +50,27 @@ export interface RouterModel {
   assetPrefix: string;
   /** Asset-name fragments that identify alternate images to skip. */
   assetExclude?: string[];
-  /** Short badge, e.g. "New". */
+  /**
+   * ISO date this model became a new catalogue entry / newly supported model.
+   * Drives the automatic New ribbon; omit for models that predate the current
+   * support wave (e.g. GT-BE98).
+   */
+  newSince?: string;
+  /**
+   * Short manual label. Prefer `newSince` for new models: the automatic New
+   * ribbon takes precedence over this badge when both are present.
+   */
   badge?: string;
   /** Optional hardware or firmware note shown on the card. */
   note?: string;
   featured?: boolean;
 }
+
+export const NEW_MODEL_WINDOW_DAYS = 90;
+
+export const isNewModel = (router: RouterModel, now = Date.now()): boolean =>
+  router.newSince !== undefined &&
+  isWithinDays(router.newSince, NEW_MODEL_WINDOW_DAYS, now);
 
 const releaseQuery = (repository: string, filter: string, prerelease: boolean) =>
   `${repository}/releases?q=${filter}+prerelease%3A${prerelease}`;
@@ -120,6 +136,7 @@ export const routers: RouterModel[] = [
     branch: '3006',
     image: 'rt-be58u.png',
     assetPrefix: 'RT-BE58U_',
+    newSince: '2026-11-19',
     asusUrl:
       'https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-be58u/',
   },
@@ -129,6 +146,7 @@ export const routers: RouterModel[] = [
     branch: '3006',
     image: 'rt-be82u.png',
     assetPrefix: 'RT-BE82U_',
+    newSince: '2026-11-19',
     asusUrl:
       'https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-be82u/',
   },
@@ -139,6 +157,7 @@ export const routers: RouterModel[] = [
     // ASUS has no separate RT-BE82M product page; it uses the RT-BE82U shell.
     image: 'rt-be82u.png',
     assetPrefix: 'RT-BE82M_',
+    newSince: '2026-11-19',
     asusUrl:
       'https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-be82u/',
   },

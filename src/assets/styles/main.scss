@@ -37,6 +37,9 @@
 // Helpers
 @use 'bulma/sass/helpers/spacing';
 @use 'bulma/sass/helpers/typography';
+// `.is-sr-only` is used by the new-model ribbon; Bulma 1.0.4 only compiles it
+// through this module, not through the other helper imports.
+@use 'bulma/sass/helpers/visibility';
 
 // Project-specific additions. Prefix: "gm-" (GNUton Merlin).
 // Dark is the default theme; `[data-theme='light']` flips every token.
@@ -164,6 +167,11 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.gm-release-banner-label--pre {
+  background-color: var(--gm-accent-soft);
+  color: var(--gm-accent);
 }
 
 .gm-release-banner-actions {
@@ -1421,6 +1429,28 @@ html:has(dialog.gm-firmware-dialog[open]) {
   color: var(--gm-on-accent);
 }
 
+// Diagonal corner ribbon for models in the new-model window. It lives inside
+// the clipped `.gm-router-media`; the z-index keeps it above the hover
+// transform, which creates a stacking context on the image.
+.gm-router-ribbon {
+  position: absolute;
+  top: 1.05rem;
+  right: -2.5rem;
+  z-index: 2;
+  width: 9rem;
+  padding: 0.28rem 0;
+  transform: rotate(45deg);
+  background-color: var(--gm-accent-strong);
+  color: var(--gm-on-accent);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
 /* --------------------------- Branch cards ------------------------------ */
 
 .gm-branch-card,
@@ -2019,6 +2049,18 @@ html:has(dialog.gm-firmware-dialog[open]) {
   font-variant-numeric: tabular-nums;
 }
 
+.gm-changelog-new-legend {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  color: var(--gm-muted);
+  font-size: 0.85rem;
+
+  .gm-changelog-badge {
+    margin-right: 0.25rem;
+    vertical-align: middle;
+  }
+}
+
 .gm-jump--center {
   justify-content: center;
 }
@@ -2132,6 +2174,12 @@ html:has(dialog.gm-firmware-dialog[open]) {
   border-color: var(--gm-accent);
   background-color: var(--gm-accent-soft);
   color: var(--gm-accent);
+}
+
+.gm-changelog-badge--new {
+  border-color: var(--gm-accent-strong);
+  background-color: var(--gm-accent-strong);
+  color: var(--gm-on-accent);
 }
 
 .gm-changelog-breadcrumb {
@@ -2512,6 +2560,13 @@ html {
 @media screen and (max-width: 768px) {
   .gm-section {
     padding: 3rem 1.25rem;
+  }
+
+  .gm-router-ribbon {
+    top: 0.85rem;
+    right: -2.2rem;
+    width: 8rem;
+    font-size: 0.6rem;
   }
 
   .gm-release-banner {

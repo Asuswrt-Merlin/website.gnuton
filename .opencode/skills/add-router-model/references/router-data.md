@@ -14,7 +14,8 @@ File: `src/data/routers.ts`
 | `assetPrefix` | yes | Prefix of the model's GitHub release image, e.g. `RT-AX82U_V2_`. Aliases can differ from the card name (`RT-BE58M` uses `RT-BE58U_`). |
 | `assetExclude` | no | Asset-name fragments for alternate images to skip, e.g. `['_V2_']` or `['NO-DSL']`. |
 | `asusUrl` | yes | Official ASUS product or store page. |
-| `badge` | no | Short flag such as `New`. Do not leave stale badges behind. |
+| `newSince` | for new models | ISO date (`YYYY-MM-DD`) when the model became a new catalogue entry / newly supported model. Drives the automatic 90-day “New” ribbon (`NEW_MODEL_WINDOW_DAYS`). Set it when adding a model; omit it for models that predate the current support wave (e.g. GT-BE98). The ribbon expires on the next build, not exactly at the calendar boundary. |
+| `badge` | no | Manual short label only. Do not use it for `New`: set `newSince` instead. When both are present, the automatic ribbon takes precedence. |
 | `note` | no | Short firmware or hardware warning shown on the card and included in search. |
 | `featured` | no | Show on the home page. Keep the featured list to six cards. |
 
@@ -39,5 +40,7 @@ A new branch requires more than an entry: update `firmwareBranches`, the branch 
   counter (deduplicates shared images for revisions).
 - `routersForBranch(version)` — counts and model grids per WiFi generation.
 - `branchById(version)` — the WiFi generation label and release links for a model.
+- `isNewModel(router)` — automatic New ribbon for a recent `newSince`; it takes precedence
+  over a manual `badge`.
 
 Do not hardcode new counts in pages.

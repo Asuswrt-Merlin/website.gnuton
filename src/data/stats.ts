@@ -14,6 +14,8 @@ export interface LatestRelease {
   repository: string;
   /** Firmware line derived from the tag, e.g. "3006". */
   branch: '3006' | '3004' | '386' | null;
+  /** True for alpha/beta builds; absent in older snapshots. */
+  prerelease: boolean;
 }
 
 export interface GitHubStats {
@@ -39,6 +41,9 @@ export const githubStats: GitHubStats = {
         branch: isBranch(snapshot.latestRelease.branch)
           ? snapshot.latestRelease.branch
           : null,
+        // Old snapshots predate pre-release banners; default them to stable.
+        prerelease:
+          (snapshot.latestRelease as { prerelease?: boolean }).prerelease ?? false,
       }
     : null,
 };

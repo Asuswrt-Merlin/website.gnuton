@@ -22,7 +22,7 @@
 - `pnpm stats` — refresh the GitHub stats and release-note snapshots from the API. CI runs
   it before the build; local builds use the committed snapshots.
 - `pnpm test` — run the dependency-free `node:test` suite for the firmware release
-  contract.
+  contract and the release-recency/new-indicator helpers.
 - `pnpm assets` — regenerate OG image, `favicon.ico` and touch icon (needs Pillow).
 - Order: `pnpm test` → `pnpm check` → `pnpm build`.
 - To test the GitHub Pages sub-path locally:
@@ -47,6 +47,12 @@
   Each branch also carries its `issueUrl` and `featureRequestUrl` (see below).
   Each router also has an `assetPrefix` (and optional `assetExclude`) that maps it to its
   firmware image in the GitHub release assets.
+  New models carry `newSince: 'YYYY-MM-DD'`, which drives an automatic 90-day “New” corner
+  ribbon (`NEW_MODEL_WINDOW_DAYS` in `src/data/routers.ts`). Set it when adding a model;
+  omit it for models that predate the current support wave. `badge` is only for manual
+  labels, and the automatic ribbon takes precedence when both are present. Both the
+  release and model indicators expire on the next build, not exactly at the calendar
+  boundary; the daily schedule/release dispatch keeps production fresh.
 - **Router search**: `src/components/RouterSearch.astro` filters cards client-side using
   `data-router-*` attributes, updates branch counts and jump links, and uses
   document-level listeners so it survives `<ClientRouter />` navigation.
@@ -79,12 +85,20 @@
   `FIRMWARE_REPOSITORY`/`FIRMWARE_TAG`; the refresh warns if the API has not caught up and
   writes a run summary. It powers `/changelog`, the per-release notes pages and the
   firmware download dialog.
-- **Release banner**: `src/components/ReleaseBanner.astro` shows the latest stable release
-  for 60 days and links to its `/changelog/<branch>/<tag>/` page (falling back to GitHub
-  only if the tag is missing from the snapshot). Dismissals are stored per release tag in
-  `localStorage`, so a new tag shows the banner again. Release notes are rendered from the
-  stored Markdown with `marked`; the `Date:`/`Release:` preamble is removed because the
-  page header already shows the published date and tag.
+- **Release banner**: `src/components/ReleaseBanner.astro` shows the newest current-line
+  release, stable or pre-release, for 60 days (`RELEASE_WINDOW_DAYS` in
+  `src/utils/recency.ts`) and links to its `/changelog/<branch>/<tag>/` page (falling back
+  to GitHub only if the tag is missing from the snapshot). Pre-releases get the
+  “New pre-release” label; stable builds keep “New release”. Dismissals are stored per
+  release tag in `localStorage`, so a new tag shows the banner again. Release notes are
+  rendered from the stored Markdown with `marked`; the `Date:`/`Release:` preamble is
+  removed because the page header already shows the published date and tag.
+- **Changelog “New” markers**: `src/data/releases.ts` selects the latest stable and the
+  latest pre-release of each current line within the same 60-day window
+  (`selectNewReleaseTags` in `src/utils/recency.ts`). Both channels are marked
+  independently — a newer stable does not suppress the latest pre-release marker. The
+  index shows a New pill per selected release plus a new-count meta line and legend; each
+  per-release page shows the same New pill. The selection never marks the legacy archive.
 - **Source repositories**: the Code menu links to `site.repo3006`, `site.repo3004`
   (the `...-3004.gnuton` repository) and `site.repo386` (the 386 tree in the 3004
   repository). Keep the `site.ts` constants in sync when repositories move. Issue
@@ -213,9 +227,10 @@ Before finishing:
 4. Browser pass: both themes, mobile width, keyboard navigation, mobile menu.
 5. Search changes: filter by model, alias and WiFi generation; test Clear, Escape and the
    no-results state.
-6. Router changes: check the PNG loads, the card shows the latest version, the download
-   dialog shows the release date, MD5, SHA-256, changelog and working download/GitHub
-   buttons, and the model appears under the right `/firmware#wifi-*` anchor. For a release
+6. Router changes: check the PNG loads, the card shows the latest version and the automatic
+   NEW ribbon for a model with a recent `newSince`, the download dialog shows the release
+   date, MD5, SHA-256, changelog and working download/GitHub buttons, and the model appears
+   under the right `/firmware#wifi-*` anchor. For a release
    with multiple themes, select each variant and confirm the file, size, both checksums and
    download URL change; the card link must stay on `default`.
 7. Firmware contract changes: run `pnpm test` (unit fixtures cover valid and

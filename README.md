@@ -15,15 +15,17 @@ Built with [Astro](https://astro.build) and [Bulma](https://bulma.io), based on 
 
 - **Supported-router catalogue** — one card per supported build, grouped by WiFi
   generation (WiFi 7 / WiFi 6 / WiFi 5), with a live search filter, local transparent
-  PNGs and links to ASUS product pages.
+  PNGs, links to ASUS product pages and an automatic 90-day “New” ribbon for recently
+  added models.
 - **Download-first home page** — branch cards for stable and pre-release releases, plus a
   three-step flashing checklist.
 - **GitHub stats** — release downloads (both firmware repositories, deduplicated by tag),
   stars, forks and release counts, refreshed at build time and redeployed daily; no
   third-party requests from visitors.
 - **Changelog** — every release note mirrored from GitHub Releases, grouped by firmware
-  line and year, with stable/pre-release badges and a per-tag page linked from the release
-  banner and top navigation.
+  line and year, with stable/pre-release badges, “New” markers for the latest stable and
+  pre-release of each line, and a per-tag page linked from the release banner and top
+  navigation.
 - **Firmware metadata** — manifest-first model/variant resolution, MD5 and SHA-256 in the
   download dialog, and a theme selector when a release ships `default`/TUF/ROG images.
 - **Guides** — Markdown content collection with model-revision, branch, flashing and
@@ -55,7 +57,7 @@ pnpm install
 | `pnpm check` | Type-check Astro + TypeScript |
 | `pnpm preview` | Preview the production build |
 | `pnpm stats` | Refresh the GitHub stats and release-notes snapshots used by the home page and changelog |
-| `pnpm test` | Run the firmware release contract tests (`node:test`) |
+| `pnpm test` | Run the firmware release contract and release-recency tests (`node:test`) |
 | `pnpm assets` | Regenerate `og-image.png`, `favicon.ico` and the touch icon |
 
 Run the dev server in the background with `pnpm astro dev --background`, then manage it
@@ -96,7 +98,23 @@ python3 .opencode/skills/add-router-model/scripts/prepare-router-image.py \
 ```
 
 Then add the model under the correct branch in `src/data/routers.ts` and run
-`pnpm check && pnpm build`.
+`pnpm check && pnpm build`. A newly supported model sets `newSince` to the date it joined
+the catalogue; the card then shows the automatic New ribbon for 90 days:
+
+```ts
+{
+  id: 'rt-be82u',
+  name: 'RT-BE82U',
+  branch: '3006',
+  image: 'rt-be82u.png',
+  assetPrefix: 'RT-BE82U_',
+  newSince: '2026-11-19',
+  asusUrl: 'https://www.asus.com/.../rt-be82u/',
+}
+```
+
+Omit `newSince` for models that predate the current support wave, and reserve `badge` for
+manual labels — the automatic ribbon takes precedence.
 
 ## Content sources
 
