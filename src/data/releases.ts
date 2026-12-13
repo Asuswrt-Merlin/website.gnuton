@@ -94,6 +94,12 @@ export const isNewRelease = (release: ChangelogRelease): boolean =>
 export const changelogReleasesFor = (branch: ChangelogBranch): ChangelogRelease[] =>
   changelogReleases.filter((release) => release.branch === branch);
 
+export const latestChangelogRelease = (
+  branch: ChangelogBranch,
+  prerelease: boolean,
+): ChangelogRelease | undefined =>
+  changelogReleasesFor(branch).find((release) => release.prerelease === prerelease);
+
 export const findChangelogRelease = (tag: string): ChangelogRelease | undefined =>
   changelogReleases.find((release) => release.tag === tag);
 

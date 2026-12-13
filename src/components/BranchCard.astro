@@ -1,5 +1,6 @@
 ---
 import type { FirmwareBranch } from '../data/routers';
+import { changelogPath, latestChangelogRelease } from '../data/releases';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -9,6 +10,14 @@ interface Props {
 }
 
 const { branch, modelCount, highlighted = false } = Astro.props;
+const stableRelease = latestChangelogRelease(branch.version, false);
+const prereleaseRelease = latestChangelogRelease(branch.version, true);
+const stableHref = stableRelease ? withBase(changelogPath(stableRelease)) : branch.stableUrl;
+const prereleaseHref = prereleaseRelease
+  ? withBase(changelogPath(prereleaseRelease))
+  : branch.prereleaseUrl;
+const stableExternal = !stableRelease;
+const prereleaseExternal = !prereleaseRelease;
 ---
 
 <div class:list={['box', 'gm-card', 'gm-branch-card', { 'is-highlighted': highlighted }]}>
@@ -21,13 +30,18 @@ const { branch, modelCount, highlighted = false } = Astro.props;
   <div class="buttons">
     <a
       class:list={['button', highlighted ? 'is-primary' : 'gm-button-outline']}
-      href={branch.stableUrl}
-      target="_blank"
-      rel="noopener"
+      href={stableHref}
+      target={stableExternal ? '_blank' : undefined}
+      rel={stableExternal ? 'noopener' : undefined}
     >
       Stable
     </a>
-    <a class="button gm-button-outline" href={branch.prereleaseUrl} target="_blank" rel="noopener">
+    <a
+      class="button gm-button-outline"
+      href={prereleaseHref}
+      target={prereleaseExternal ? '_blank' : undefined}
+      rel={prereleaseExternal ? 'noopener' : undefined}
+    >
       Pre-release
     </a>
   </div>
