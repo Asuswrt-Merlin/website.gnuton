@@ -35,6 +35,7 @@ export const site = {
   repo386: repo386Url,
   releases: 'https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases',
   docs: 'https://github.com/RMerl/asuswrt-merlin.ng/wiki/About-Asuswrt',
+  websiteRepo: 'https://github.com/Asuswrt-Merlin/website.gnuton',
   devDocs: 'https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/blob/master/www/DEV.md',
   issues: `${repo3004Url}/issues`,
   // Each firmware line has its own issue tracker after the repository split:
@@ -70,6 +71,7 @@ export const navItems: NavItem[] = [
   { label: 'Changelog', href: '/changelog' },
   { label: 'About', href: '/about' },
   { label: 'Guides', href: '/guides' },
+  { label: 'Dev docs', href: '/dev-docs' },
   { label: 'Help', href: '/support' },
   {
     label: 'Code',
@@ -94,5 +96,5 @@ export const communityLinks = [
   { label: 'Discord chat', href: site.discord },
   { label: 'SNBForums thread', href: site.forum },
   { label: 'Mastodon', href: site.mastodon },
-  { label: 'Developer notes', href: site.devDocs },
+  { label: 'Build from source notes', href: site.devDocs },
 ];

@@ -1,0 +1,109 @@
+---
+import DevDocsMermaid from '../../components/DevDocsMermaid.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { devDocs, type DevDoc } from '../../data/devDocs';
+import { site } from '../../data/site';
+import { withBase } from '../../utils/url';
+
+interface Props {
+  doc: DevDoc;
+  previous?: DevDoc;
+  next?: DevDoc;
+}
+
+export function getStaticPaths() {
+  return devDocs.map((doc, index) => ({
+    params: { slug: doc.slug },
+    props: {
+      doc,
+      previous: index > 0 ? devDocs[index - 1] : undefined,
+      next: index < devDocs.length - 1 ? devDocs[index + 1] : undefined,
+    },
+  }));
+}
+
+const { doc, previous, next } = Astro.props;
+const toc = doc.headings.filter((heading) => heading.depth === 2);
+const pageTitle = `${doc.title} — Developer docs`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: doc.title,
+  description: doc.description,
+  url: canonical,
+  author: { '@type': 'Organization', name: site.name, url: site.repo },
+  isPartOf: {
+    '@type': 'CollectionPage',
+    name: 'Developer docs',
+    url: new URL(withBase('/dev-docs/'), Astro.site).href,
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={doc.description}
+  ogType="article"
+  schema={schema}
+>
+  <section class="section gm-section">
+    <div class="container">
+      <nav class="gm-changelog-breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/dev-docs/')}>Developer docs</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{doc.title}</span>
+      </nav>
+
+      <header class="gm-dev-doc-head">
+        <p class="gm-eyebrow mb-2">Developer docs</p>
+        <h1 class="title is-1 mb-3">{doc.title}</h1>
+        <p class="subtitle is-5">{doc.description}</p>
+        <p class="gm-dev-doc-meta">
+          <span>
+            Source:{' '}
+            <a href={doc.sourceUrl} target="_blank" rel="noopener">{doc.sourcePath} ↗</a>
+          </span>
+          <span>Verified against the 3006 source</span>
+          <span>{doc.diagramCount} {doc.diagramCount === 1 ? 'diagram' : 'diagrams'}</span>
+        </p>
+      </header>
+
+      <div class="gm-dev-doc-layout">
+        <article class="gm-prose gm-dev-doc-content" set:html={doc.html} />
+
+        <aside class="gm-dev-doc-aside">
+          <details class="gm-dev-doc-toc-details" open>
+            <summary class="gm-eyebrow">On this page ({toc.length})</summary>
+            <nav aria-label="On this page">
+              <ul class="gm-dev-doc-toc">
+                {
+                  toc.map((heading) => (
+                    <li>
+                      <a href={`#${heading.id}`}>{heading.text}</a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+          </details>
+          <nav class="gm-dev-doc-aside-nav" aria-label="Developer docs navigation">
+            <a href={withBase('/dev-docs/')}>← All developer docs</a>
+            {
+              previous && (
+                <a href={withBase(`/dev-docs/${previous.slug}/`)}>Previous: {previous.title}</a>
+              )
+            }
+            {
+              next && (
+                <a href={withBase(`/dev-docs/${next.slug}/`)}>Next: {next.title}</a>
+              )
+            }
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <DevDocsMermaid />
+</BaseLayout>

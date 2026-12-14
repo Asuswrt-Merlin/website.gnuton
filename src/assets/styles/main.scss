@@ -2044,6 +2044,294 @@ html:has(dialog.gm-firmware-dialog[open]) {
   }
 }
 
+/* ------------------------------ Dev docs ------------------------------- */
+
+.gm-dev-doc-card {
+  height: 100%;
+}
+
+.gm-dev-doc-card-meta {
+  color: var(--gm-muted);
+  font-family: var(--gm-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+.gm-dev-doc-source {
+  p {
+    color: var(--gm-text);
+  }
+
+  code {
+    padding: 0.15em 0.4em;
+    border-radius: 0.25rem;
+    background-color: var(--gm-ink-soft);
+    color: var(--gm-accent);
+    font-family: var(--gm-font-mono);
+    font-size: 0.875em;
+  }
+
+  a {
+    color: var(--gm-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.gm-dev-doc-head {
+  max-width: 52rem;
+  margin-bottom: 2.5rem;
+
+  .subtitle {
+    max-width: 46rem;
+    color: var(--gm-muted);
+  }
+}
+
+.gm-dev-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0;
+  color: var(--gm-muted);
+  font-size: 0.88rem;
+
+  a {
+    color: var(--gm-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+.gm-dev-doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  align-items: start;
+  gap: 3rem;
+
+  .gm-prose {
+    max-width: none;
+  }
+}
+
+.gm-dev-doc-aside {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.gm-dev-doc-toc-details {
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+    color: var(--gm-accent);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: '';
+    }
+
+    &::after {
+      content: '▾';
+      font-size: 0.7rem;
+      transition: transform 0.15s ease;
+    }
+  }
+
+  &[open] > summary::after {
+    transform: rotate(180deg);
+  }
+}
+
+.gm-dev-doc-toc {
+  padding: 0 0 0 0.875rem;
+  margin: 0;
+  border-left: 1px solid var(--gm-border);
+  list-style: none;
+  font-size: 0.85rem;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    margin-left: -0.875rem;
+    padding: 0.28rem 0.5rem;
+    border-left: 2px solid transparent;
+    color: var(--gm-muted);
+    line-height: 1.35;
+
+    &:hover,
+    &:focus {
+      border-left-color: var(--gm-accent);
+      color: var(--gm-accent);
+      text-decoration: none;
+    }
+  }
+}
+
+.gm-dev-doc-aside-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gm-border);
+  font-size: 0.85rem;
+
+  a {
+    color: var(--gm-accent);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+}
+
+.gm-dev-doc-content {
+  > h2:first-child {
+    margin-top: 0;
+  }
+
+  :is(h2, h3)[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .gm-table-scroll {
+    margin: 1.5rem 0 2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--gm-border);
+    border-radius: 0.5rem;
+
+    table {
+      min-width: 42rem;
+      margin: 0;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--gm-border);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+
+  .gm-diagram {
+    margin: 1.5rem 0 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--gm-border);
+    border-radius: 0.75rem;
+    background-color: var(--gm-glass-surface-soft);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    pre {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+      font-family: var(--gm-font-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    pre.mermaid {
+      min-width: 38rem;
+      color: var(--gm-text);
+      text-align: center;
+    }
+
+    // Mermaid labels are HTML inside SVG foreignObject elements. Keep the
+    // site prose colours from overriding the classDef colours in the diagram.
+    p {
+      margin: 0;
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      margin-inline: auto;
+      height: auto;
+    }
+
+    &.gm-diagram--error {
+      border-style: dashed;
+
+      pre.mermaid {
+        text-align: left;
+      }
+
+      &::before {
+        content: 'The diagram could not be rendered; its Mermaid source is shown below.';
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--gm-muted);
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .gm-dev-doc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .gm-dev-doc-aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .gm-dev-doc-meta {
+    font-size: 0.82rem;
+  }
+
+  .gm-dev-doc-content {
+    .gm-diagram {
+      padding: 0.75rem;
+
+      pre.mermaid {
+        min-width: 34rem;
+      }
+    }
+
+    .gm-table-scroll table {
+      min-width: 38rem;
+    }
+  }
+}
+
 /* ------------------------------ Changelog ------------------------------ */
 
 .gm-changelog-hero-meta {

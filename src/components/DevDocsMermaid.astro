@@ -1,0 +1,173 @@
+---
+// Renders Mermaid diagrams on /dev-docs/ detail pages. Only these pages pull
+// the lazy Mermaid chunk. Uses window guards + document-level listeners so it
+// survives <ClientRouter /> navigation and theme changes.
+---
+
+<script>
+  type MermaidModule = typeof import('mermaid').default;
+
+  interface MermaidState {
+    renderedTheme?: 'light' | 'dark';
+    sources: WeakMap<HTMLElement, string>;
+    chain: Promise<void>;
+    renderCounter: number;
+    mermaidPromise?: Promise<MermaidModule>;
+  }
+
+  type MermaidWindow = Window & {
+    __gmMermaidInit?: boolean;
+    __gmMermaidState?: MermaidState;
+  };
+
+  const root = document.documentElement;
+  const win = window as MermaidWindow;
+
+  if (!win.__gmMermaidState) {
+    win.__gmMermaidState = {
+      sources: new WeakMap(),
+      chain: Promise.resolve(),
+      renderCounter: 0,
+    };
+  }
+  const state = win.__gmMermaidState;
+
+  const currentTheme = (): 'light' | 'dark' =>
+    root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+
+  const loadMermaid = (): Promise<MermaidModule> => {
+    if (!state.mermaidPromise) {
+      state.mermaidPromise = import('mermaid').then((module) => module.default);
+    }
+    return state.mermaidPromise;
+  };
+
+  const configure = (mermaid: MermaidModule) => {
+    const theme = currentTheme();
+    const styles = getComputedStyle(root);
+    const token = (name: string): string => styles.getPropertyValue(name).trim();
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      suppressErrorRendering: true,
+      theme: 'base',
+      fontFamily,
+      themeVariables: {
+        darkMode: theme === 'dark',
+        background: 'transparent',
+        fontFamily,
+        primaryColor: token('--gm-ink-raised'),
+        primaryTextColor: token('--gm-text'),
+        primaryBorderColor: token('--gm-accent'),
+        lineColor: token('--gm-muted'),
+        secondaryColor: token('--gm-ink-soft'),
+        tertiaryColor: token('--gm-ink'),
+        clusterBkg: token('--gm-ink-soft'),
+        clusterBorder: token('--gm-border'),
+        edgeLabelBackground: token('--gm-ink'),
+        textColor: token('--gm-text'),
+        titleColor: token('--gm-text'),
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+        padding: 12,
+        useMaxWidth: true,
+      },
+    });
+
+    return theme;
+  };
+
+  const labelFigure = (node: HTMLElement) => {
+    const figure = node.closest<HTMLElement>('.gm-diagram');
+    if (!figure || figure.dataset.labelReady === 'true') return;
+
+    let previous = figure.previousElementSibling;
+    while (previous && !/^H[1-6]$/.test(previous.tagName)) {
+      previous = previous.previousElementSibling;
+    }
+    const heading = previous?.textContent?.trim();
+    figure.setAttribute('aria-label', heading ? `Diagram: ${heading}` : 'Architecture diagram');
+    figure.dataset.labelReady = 'true';
+  };
+
+  const renderDiagrams = async () => {
+    const container = document.querySelector('.gm-dev-doc-content');
+    if (!container) return;
+
+    const nodes = Array.from(container.querySelectorAll<HTMLElement>('pre.mermaid'));
+    if (nodes.length === 0) return;
+
+    const theme = currentTheme();
+    const needsRender =
+      state.renderedTheme !== theme ||
+      nodes.some(
+        (node) =>
+          !state.sources.has(node) ||
+          (node.dataset.processed !== 'true' && node.dataset.failedTheme !== theme),
+      );
+    if (!needsRender) return;
+
+    const mermaid = await loadMermaid();
+    if (!nodes.some((node) => node.isConnected)) return;
+
+    configure(mermaid);
+    let attempted = false;
+
+    for (const node of nodes) {
+      if (!node.isConnected) continue;
+      attempted = true;
+      labelFigure(node);
+
+      const source = state.sources.get(node) ?? node.textContent ?? '';
+      if (!state.sources.has(node)) state.sources.set(node, source);
+
+      const figure = node.closest<HTMLElement>('.gm-diagram');
+      node.textContent = source;
+      node.removeAttribute('data-processed');
+      delete node.dataset.failedTheme;
+      figure?.classList.remove('gm-diagram--error');
+
+      const id = `gm-mermaid-${++state.renderCounter}`;
+      try {
+        const { svg, bindFunctions } = await mermaid.render(id, source);
+        if (!node.isConnected) continue;
+        node.innerHTML = svg;
+        node.dataset.processed = 'true';
+        bindFunctions?.(node);
+      } catch (error) {
+        if (!node.isConnected) continue;
+        node.textContent = source;
+        node.dataset.failedTheme = theme;
+        figure?.classList.add('gm-diagram--error');
+        console.warn(`Could not render Mermaid diagram "${id}"`, error);
+      }
+    }
+
+    if (attempted) state.renderedTheme = theme;
+  };
+
+  const scheduleRender = () => {
+    state.chain = state.chain
+      .catch(() => undefined)
+      .then(renderDiagrams)
+      .catch((error) => {
+        console.warn('Could not render Mermaid diagrams', error);
+      });
+  };
+
+  if (!win.__gmMermaidInit) {
+    win.__gmMermaidInit = true;
+    document.addEventListener('astro:page-load', scheduleRender);
+    new MutationObserver(() => {
+      if (document.querySelector('.gm-dev-doc-content pre.mermaid')) scheduleRender();
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  // The module may execute after astro:page-load on SPA navigations; queue an
+  // initial render as well. Repeat calls are cheap and skip processed nodes.
+  scheduleRender();
+</script>

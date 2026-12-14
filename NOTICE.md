@@ -9,6 +9,10 @@ The website content is maintained by the GNUton's Merlin Builds project. Project
 supported-model lists and download links are adapted from the firmware repository:
 https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton
 
+The documentation-writing skill in `.opencode/skills/anti-slop/` comes from
+[kjmagnan1s/anti-slop](https://github.com/kjmagnan1s/anti-slop) under the MIT License. Its
+license and credits are kept alongside the skill files.
+
 ## Third-party names and images
 
 - ASUS, ASUSWRT, ROG and TUF are trademarks of ASUSTeK Computer Inc.

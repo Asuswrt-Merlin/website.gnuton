@@ -1,0 +1,63 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { devDocs } from '../../data/devDocs';
+import { site } from '../../data/site';
+import { withBase } from '../../utils/url';
+
+const docsSource = `${site.websiteRepo}/tree/main/src/data/dev-docs`;
+---
+
+<BaseLayout
+  title="Developer docs"
+  description="Architecture documentation for the shared Asuswrt-Merlin.ng codebase: system overview, RC services, router components and Mermaid diagrams."
+>
+  <PageHero
+    eyebrow="Developer docs"
+    title="Inside the firmware."
+    subtitle="How the shared Asuswrt-Merlin.ng codebase boots, applies settings, and brings up network, wireless and storage services."
+    compact
+  />
+
+  <section class="section gm-section">
+    <div class="container">
+      <div class="columns is-multiline">
+        {
+          devDocs.map((doc, index) => {
+            const sections = doc.headings.filter((heading) => heading.depth === 2).length;
+            return (
+              <div class="column is-4" data-reveal style={`--gm-reveal-delay: ${(index % 3) * 90}ms`}>
+                <article class="box gm-card gm-dev-doc-card">
+                  <p class="gm-eyebrow mb-2">{doc.sourcePath}</p>
+                  <h2 class="title is-5 mb-3">{doc.title}</h2>
+                  <p class="mb-4">{doc.description}</p>
+                  <p class="gm-dev-doc-card-meta mb-4">
+                    {doc.diagramCount} {doc.diagramCount === 1 ? 'diagram' : 'diagrams'} · {sections} sections
+                  </p>
+                  <a class="gm-card-format" href={withBase(`/dev-docs/${doc.slug}/`)}>
+                    Read {doc.title.toLowerCase()} →
+                  </a>
+                </article>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <div class="box gm-card gm-dev-doc-source mt-5" data-reveal="fade">
+        <p class="gm-eyebrow mb-2">Source of truth</p>
+        <p class="mb-3">
+          These pages are maintained in this repository under
+          <code>src/data/dev-docs/</code> and describe the 3006 firmware tree. The 3004 tree
+          shares the same layout for most of <code>release/src/router</code>. File links
+          point to the 3006 repository on GitHub.
+          <a href={docsSource} target="_blank" rel="noopener">Browse the docs source ↗</a>
+        </p>
+        <p class="mb-0">
+          Looking to build from source or add a model? Read the
+          <a href={site.devDocs} target="_blank" rel="noopener">3004 developer notes ↗</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

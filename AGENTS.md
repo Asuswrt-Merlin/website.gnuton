@@ -110,9 +110,16 @@
 - **Guides**: Content Collections via `src/content.config.ts`, files in
   `src/content/guides/`. Import `z` from `astro/zod`, **not** `astro:content` (deprecated in
   Astro 7). Routes: `/guides` and `/guides/[slug]`.
+- **Developer docs**: `/dev-docs` and `/dev-docs/[slug]` are the canonical home for the
+  shared architecture docs in `src/data/dev-docs/` (six Markdown pages). `src/data/devDocs.ts`
+  renders them with `marked`; `DevDocsMermaid.astro` lazy-loads the Mermaid chunk only on
+  these pages and re-renders on theme changes/SPA navigation. File links point to the 3006
+  repository; the 3004 tree shares most of `release/src/router`. Edit docs with
+  `.opencode/skills/anti-slop/SKILL.md` and check paths and claims against the 3006 source.
+  There is no sync script or snapshot job for these docs; normal site PRs deploy changes.
 - **Routes**: `/`, `/features`, `/firmware`, `/changelog`, `/changelog/[branch]/[slug]`,
-  `/about`, `/guides`, `/guides/[slug]`, `/support`, `/rss.xml`, `/robots.txt`,
-  `404.astro`.
+  `/about`, `/guides`, `/guides/[slug]`, `/dev-docs`, `/dev-docs/[slug]`, `/support`,
+  `/rss.xml`, `/robots.txt`, `404.astro`.
 - **Images**: router PNGs live in `public/images/routers/` and must keep real alpha
   transparency. Reuse images for aliases/revisions that are physically identical.
 
@@ -243,7 +250,12 @@ Before finishing:
 8. Changelog changes: check the banner link opens the matching notes page, every branch
    section anchor works, legacy releases still render, and top-menu Changelog is active on
    both the index and detail pages. Verify a release with no body shows the fallback note.
-9. Workflow changes: validate with
+9. Developer docs changes: read `.opencode/skills/anti-slop/SKILL.md` before editing prose;
+   check every changed file path and code claim against the 3006 source tree; verify all
+   Mermaid diagrams render in both themes, TOC anchors resolve, the Mermaid chunk is not
+   loaded on other pages, and a `BASE_PATH` build plus SPA navigation to/from `/dev-docs/`
+   keeps links and diagrams working.
+10. Workflow changes: validate with
    `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:latest`, then exercise a
    branch push (`🧪` only), a same-repo PR (`🧪 → 👀`), close (`🧹`), and merge (`🧪 → 🚀`).
    For dispatch changes, send a `firmware-release` dry run and confirm
@@ -253,6 +265,8 @@ Before finishing:
 ## Documentation
 
 - Firmware release contract: `docs/firmware-release-contract.md`
+- Developer docs: `src/data/dev-docs/` (anti-slop skill: `.opencode/skills/anti-slop/SKILL.md`)
+- Firmware source (3006): https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton
 - Astro: https://docs.astro.build
 - Bulma: https://bulma.io/documentation/
 - Content collections: https://docs.astro.build/en/guides/content-collections/

@@ -40,7 +40,8 @@
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.4.1",
     "bulma": "^1.0.4",
-    "marked": "^18.2.1"
+    "marked": "^18.2.1",
+    "mermaid": "12.4.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
