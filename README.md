@@ -30,6 +30,9 @@ Built with [Astro](https://astro.build) and [Bulma](https://bulma.io), based on 
   download dialog, and a theme selector when a release ships `default`/TUF/ROG images.
 - **Guides** — Markdown content collection with model-revision, branch, flashing and
   Repeater Mode articles, RSS feed and `TechArticle` structured data.
+- **Developer docs** — six architecture pages covering boot and services, networking,
+  wireless, USB/storage and the web UI, with Mermaid diagrams rendered inline and
+  theme-aware.
 - **SEO-ready** — canonical URLs, Open Graph image, sitemap, generated `robots.txt`,
   JSON-LD and per-page metadata.
 - **Responsive, accessible UI** — dark/light themes, keyboard-friendly mobile menu,
@@ -75,6 +78,8 @@ with `pnpm astro dev stop | status | logs`.
 | `/about` | Project aim, values, credits and ways to help |
 | `/guides` | Guide listing |
 | `/guides/[slug]` | Individual guide with reading time and tags |
+| `/dev-docs` | Developer docs index for the shared firmware architecture |
+| `/dev-docs/[slug]` | Architecture, boot/services, network, wireless, USB/storage and web UI pages with Mermaid diagrams |
 | `/support` | Bug reports, community channels, upstream docs and reporting checklist |
 | `/rss.xml` | Guides RSS feed |
 | `/robots.txt` | Generated robots file pointing at the sitemap |
@@ -122,6 +127,10 @@ manual labels — the automatic ribbon takes precedence.
   branch READMEs: [3006 / WiFi 7](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/README.md)
   and [3004 / 386](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/blob/master/README.md).
 - Guides are written for this site and live in `src/content/guides/`.
+- Developer docs live in `src/data/dev-docs/` and are the source of truth for the shared
+  firmware architecture. They describe the 3006 tree and link to source files there; the
+  3004 tree shares most of `release/src/router`. Edit them with the anti-slop skill at
+  `.opencode/skills/anti-slop/SKILL.md` and check paths and claims against the 3006 source.
 - The changelog mirrors GitHub release notes. `src/data/github-releases.json` is generated
   by `pnpm stats`; edit the release on GitHub instead of patching the snapshot by hand.
 - Router artwork is stored locally in `public/images/routers/` as transparent PNGs. The
