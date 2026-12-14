@@ -1,0 +1,2166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.1"><meta name="description" content="Component catalog for release/src/router: purposes, NVRAM keys, IPC buses and six architecture diagrams."><meta name="author" content="GNUton"><meta name="robots" content="noindex"><meta name="theme-color" content="#05080e" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><script>
+      // Apply the theme before first paint to avoid a flash of the wrong theme.
+      // No stored choice: follow the OS `prefers-color-scheme` (light default).
+      (function () {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)',
+          ).matches;
+          const theme =
+            stored === 'dark' || (!stored && prefersDark) ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script><!-- Inter, loaded async so it never blocks first paint --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,650;14..32,700;14..32,800&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,650;14..32,700;14..32,800&amp;display=swap" media="print" onload="this.setAttribute('media', 'all')"><!-- Canonical + Open Graph --><link rel="canonical" href="https://gnuton.asuswrt-merlin.net/pr-preview/pr-18/dev-docs/router-components/"><meta property="og:type" content="article"><meta property="og:site_name" content="GNUton's Merlin Builds"><meta property="og:title" content="Router components — Developer docs · GNUton's Merlin Builds"><meta property="og:description" content="Component catalog for release/src/router: purposes, NVRAM keys, IPC buses and six architecture diagrams."><meta property="og:url" content="https://gnuton.asuswrt-merlin.net/pr-preview/pr-18/dev-docs/router-components/"><meta property="og:image" content="https://gnuton.asuswrt-merlin.net/pr-preview/pr-18/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GNUton's Merlin Builds — Merlin firmware for more ASUS routers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Router components — Developer docs · GNUton's Merlin Builds"><meta name="twitter:description" content="Component catalog for release/src/router: purposes, NVRAM keys, IPC buses and six architecture diagrams."><meta name="twitter:image" content="https://gnuton.asuswrt-merlin.net/pr-preview/pr-18/og-image.png"><!-- RSS feed for the guides --><link rel="alternate" type="application/rss+xml" title="GNUton's Merlin Builds — Guides" href="/pr-preview/pr-18/rss.xml"><link rel="icon" type="image/svg+xml" href="/pr-preview/pr-18/favicon.svg"><link rel="icon" href="/pr-preview/pr-18/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/pr-preview/pr-18/apple-touch-icon.png"><title>Router components — Developer docs · GNUton&#39;s Merlin Builds</title><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/pr-preview/pr-18/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BDCjmQ8c.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Router components","description":"Component catalog for release/src/router: purposes, NVRAM keys, IPC buses and six architecture diagrams.","url":"https://gnuton.asuswrt-merlin.net/pr-preview/pr-18/dev-docs/router-components/","author":{"@type":"Organization","name":"GNUton's Merlin Builds","url":"https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton"},"isPartOf":{"@type":"CollectionPage","name":"Developer docs","url":"https://gnuton.asuswrt-merlin.net/pr-preview/pr-18/dev-docs/"}}</script><link rel="stylesheet" href="/pr-preview/pr-18/_astro/BaseLayout.DAk5lE9A.css"></head><body><a class="gm-skip-link" href="#main-content">Skip to main content</a><div class="gm-particle-world gm-particle-world--ambient" data-particle-world data-particle-ambient="true" aria-hidden="true"><canvas class="gm-particle-canvas gm-particle-canvas--static" data-particle-static></canvas><canvas class="gm-particle-canvas gm-particle-canvas--dynamic" data-particle-canvas></canvas><span class="gm-particle-grain"></span></div><script type="module" src="/pr-preview/pr-18/_astro/ParticleHorizon.astro_astro_type_script_index_0_lang.CawRpzIs.js"></script><header><nav class="navbar gm-navbar" aria-label="Main navigation"><div class="container"><div class="navbar-brand"><a class="navbar-item gm-brand" href="/pr-preview/pr-18/"><span class="gm-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 14.5V8.5M12 14.5V5M18.5 14.5V8.5"></path><rect x="3" y="14.5" width="18" height="5.5" rx="2"></rect><circle cx="7" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle><circle cx="10" cy="17.2" r="0.9" fill="currentColor" stroke="none"></circle><path d="M16 16.2h2.5M16 18.2h2.5"></path></svg></span><span class="gm-brand-name">GNUton</span><span class="gm-brand-suffix">Merlin builds</span></a><button type="button" class="navbar-burger" aria-label="Open menu" aria-expanded="false" aria-controls="main-navbar"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div><div id="main-navbar" class="navbar-menu"><div class="navbar-end"><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/">Home</a><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/features/">Features</a><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/firmware/">Downloads</a><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/changelog/">Changelog</a><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/about/">About</a><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/guides/">Guides</a><a class="navbar-item gm-nav-link is-active" href="/pr-preview/pr-18/dev-docs/" aria-current="page">Dev docs</a><a class="navbar-item gm-nav-link" href="/pr-preview/pr-18/support/">Help</a><details class="gm-nav-code"><summary class="navbar-item gm-nav-link">Code<span class="gm-nav-caret" aria-hidden="true">▾</span></summary><div class="gm-nav-code-menu"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton" target="_blank" rel="noopener">3006 · WiFi 7</a><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton" target="_blank" rel="noopener">3004 · WiFi 6</a><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/tree/386.12_0-gnuton1" target="_blank" rel="noopener">386 · DSL-AC68U</a></div></details><div class="navbar-item"><button type="button" class="gm-theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Switch theme"><span class="gm-theme-icon gm-theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg></span><span class="gm-theme-icon gm-theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span></button><script type="module">var e=document.documentElement,t=`theme`,n=()=>{try{return localStorage.getItem(t)}catch{return null}},r=()=>{let t=n(),r=window.matchMedia(`(prefers-color-scheme: dark)`).matches,i=t===`dark`||!t&&r?`dark`:`light`;e.setAttribute(`data-theme`,i),document.querySelector(`[data-theme-toggle]`)?.setAttribute(`aria-label`,i===`light`?`Switch to dark theme`:`Switch to light theme`)};document.addEventListener(`click`,n=>{let i=n.target;if(i instanceof Element&&i.closest(`[data-theme-toggle]`)){let n=e.getAttribute(`data-theme`)===`dark`?`light`:`dark`,i=()=>{e.setAttribute(`data-theme`,n);try{localStorage.setItem(t,n)}catch{}r()};document.startViewTransition?document.startViewTransition(i):i()}}),r(),document.addEventListener(`astro:page-load`,r);</script></div><div class="navbar-item"><a class="button gm-button-primary gm-nav-cta" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases" target="_blank" rel="noopener">Download</a></div></div></div></div></nav></header><script type="module">var e=()=>{let e=document.querySelector(`.navbar-burger`),t=document.getElementById(`main-navbar`),n=e?.getAttribute(`aria-expanded`)===`true`;e?.setAttribute(`aria-expanded`,`false`),e?.setAttribute(`aria-label`,`Open menu`),e?.classList.remove(`is-active`),t?.classList.remove(`is-active`),n&&document.activeElement instanceof HTMLElement&&e?.focus()},t=e=>{document.querySelectorAll(`.gm-nav-code[open]`).forEach(t=>{e&&t.contains(e)||(t.open=!1)})};document.addEventListener(`click`,n=>{let r=n.target;if(!(r instanceof Element))return;let i=r.closest(`.navbar-burger`);if(i){let e=i.getAttribute(`aria-expanded`)===`true`,t=document.getElementById(`main-navbar`);i.setAttribute(`aria-expanded`,String(!e)),i.setAttribute(`aria-label`,e?`Open menu`:`Close menu`),i.classList.toggle(`is-active`,!e),t?.classList.toggle(`is-active`,!e)}else t(r),r.closest(`#main-navbar a`)?(t(),e()):r.closest(`.navbar`)||e()}),document.addEventListener(`keydown`,n=>{if(n.key!==`Escape`)return;let r=document.querySelector(`.gm-nav-code[open]`);e(),t(),r?.querySelector(`summary`)?.focus()});</script><aside class="gm-release-banner" data-release-banner data-release-tag="3006.102.10_1-gnuton1_beta1" aria-label="New firmware pre-release"><div class="container gm-release-banner-inner"><p class="gm-release-banner-text"><span class="gm-release-banner-label gm-release-banner-label--pre">New pre-release</span><span><strong>3006.102.10_1-gnuton1_beta1</strong> for WiFi 7 is available.</span></p><div class="gm-release-banner-actions"><a class="gm-release-banner-link" href="/pr-preview/pr-18/changelog/3006/3006.102.10_1-gnuton1_beta1/">Release notes <span aria-hidden="true">→</span></a><button type="button" class="gm-release-banner-dismiss" data-release-banner-dismiss aria-label="Dismiss the new release banner"><span aria-hidden="true">×</span></button></div></div></aside><script data-astro-rerun>
+      // Hide before paint when this visitor already dismissed this release.
+      try {
+        const banner = document.currentScript?.previousElementSibling;
+        if (
+          banner instanceof HTMLElement &&
+          banner.dataset.releaseTag === localStorage.getItem('gm-dismissed-release')
+        ) {
+          banner.hidden = true;
+        }
+      } catch (error) {}
+    </script><script type="module">var e=`gm-dismissed-release`,t=()=>{let t=document.querySelector(`[data-release-banner]`);if(!t)return;let n=null;try{n=localStorage.getItem(e)}catch{}t.hidden=n!==null&&n===t.dataset.releaseTag};document.addEventListener(`click`,t=>{let n=t.target;if(!(n instanceof Element))return;let r=n.closest(`[data-release-banner-dismiss]`);if(!r)return;let i=r.closest(`[data-release-banner]`),a=i?.dataset.releaseTag;if(i&&a){try{localStorage.setItem(e,a)}catch{}i.hidden=!0}}),document.addEventListener(`astro:page-load`,t),t();</script><div class="gm-preview-banner">Preview build — not the production site</div><main id="main-content"><section class="section gm-section"><div class="container"><nav class="gm-changelog-breadcrumb" aria-label="Breadcrumb"><a href="/pr-preview/pr-18/dev-docs/">Developer docs</a><span aria-hidden="true">/</span><span aria-current="page">Router components</span></nav><header class="gm-dev-doc-head"><p class="gm-eyebrow mb-2">Developer docs</p><h1 class="title is-1 mb-3">Router components</h1><p class="subtitle is-5">Component catalog for release/src/router: purposes, NVRAM keys, IPC buses and six architecture diagrams.</p><p class="gm-dev-doc-meta"><span>Source: <a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/router-components.md" target="_blank" rel="noopener">docs/router-components.md ↗</a></span><span>Mirrored from the 3006 repository</span><span>6 diagrams</span></p></header><div class="gm-dev-doc-layout"><article class="gm-prose gm-dev-doc-content"><h2 id="scope">Scope</h2>
+<p>This document catalogs components under <code>release/src/router</code> (347 top-level entries) by purpose, key connections, NVRAM settings/prefixes, and IPC/bus mechanisms. It is based on source/Makefile/header inspection and RC integration points; some components are prebuilt/proprietary and are marked accordingly.</p>
+<h2 id="diagrams">Diagrams</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/diagrams/router/core-control-plane.mmd">Core Control Plane</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/diagrams/router/network-services.mmd">Networking Services</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/diagrams/router/wireless-amesh.mmd">Wireless and AiMesh</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/diagrams/router/usb-storage-apps.mmd">USB, Storage, and Apps</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/diagrams/router/vpn-security-dpi.mmd">VPN, Security, and DPI</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/blob/master/docs/diagrams/router/ipc-nvram-bus.mmd">IPC / NVRAM Bus Map</a></li>
+</ul>
+<h2 id="legend">Legend</h2>
+<ul>
+<li><strong>Red-bordered box (<code>proprietary</code>)</strong>: component directory contains prebuilt/proprietary artifacts linked into the firmware (e.g., <code>.o</code> files in <code>prebuild/</code>/<code>prebuilt/</code>, prebuilt binaries/libs). Treat as source-limited unless corresponding source is present.</li>
+<li><strong>Normal box</strong>: source available in tree or normal open-source package integration (still may depend on external toolchain/libs).</li>
+<li><strong>Edge labels</strong>: primary interaction purpose (config read/write, service control, IPC/socket, netlink/ioctl, file/config generation, network protocol).</li>
+</ul>
+<h2 id="cross-cutting-ipc-bus-mechanisms">Cross-Cutting IPC / Bus Mechanisms</h2>
+<figure class="gm-diagram" role="group" aria-label="Architecture diagram" tabindex="0"><pre class="mermaid">flowchart TB
+    classDef proprietary fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#111;
+    classDef external fill:#f8f9fa,stroke:#495057,color:#111;
+
+    subgraph BUS[&quot;Primary Inter-Component Buses&quot;]
+        NVRAM[&quot;NVRAM Config Bus\nnvram/libnvram + /dev/nvram ioctl+mmap\nPersistent key/value state shared by most components&quot;]
+        RCNOTIFY[&quot;RC Service Bus\nnotify_rc() + init SIGUSR1 handle_notifications()\nService start/stop/restart/apply requests&quot;]
+        SIGNAL[&quot;Signal / PID Bus\nkillall_tk, kill_pidfile_s, SIGHUP/SIGTERM/SIGUSR*\nDaemon lifecycle and reload&quot;]
+        SOCK[&quot;Local Socket/IPC Bus\nUnix domain sockets, UDP local, event sockets\ncfg_mnt, nt_center, aaews, wpa_ctrl, etc.&quot;]
+        NETLINK[&quot;Kernel Control/Event Bus\nnetlink, ioctl, wl IOVAR, NFQUEUE, uevents\nnetwork/wireless/firewall/hotplug&quot;]
+        FSIPC[&quot;File/SHM Config Bus\n/tmp,/etc,/var/run,/jffs, shared memory, pidfiles\nGenerated configs, state, locks, JSON/DB&quot;]
+    end
+
+    HTTPD[&quot;httpd/www\nAdmin UI&quot;]
+    RC[&quot;rc\nOrchestrator&quot;]
+    SERVICES[&quot;Router daemons\nnetwork, wireless, usb, vpn, dpi&quot;]
+    KERNEL[&quot;Kernel/drivers&quot;]:::external
+    EXTERNAL[&quot;External clients/networks/devices&quot;]:::external
+
+    HTTPD --&gt;|&quot;reads/writes config&quot;| NVRAM
+    HTTPD --&gt;|&quot;apply/restart request&quot;| RCNOTIFY
+    RC --&gt;|&quot;consumes notifications&quot;| RCNOTIFY
+    RC --&gt;|&quot;reads/writes config&quot;| NVRAM
+    SERVICES --&gt;|&quot;read config / write state&quot;| NVRAM
+    RC --&gt;|&quot;start/stop/reload&quot;| SIGNAL
+    SERVICES --&gt;|&quot;pidfiles/signals&quot;| SIGNAL
+    RC &lt;--&gt;|&quot;local IPC where supported&quot;| SOCK
+    SERVICES &lt;--&gt;|&quot;daemon-to-daemon local IPC&quot;| SOCK
+    SERVICES --&gt;|&quot;netfilter/route/link/wifi/hotplug control&quot;| NETLINK
+    RC --&gt;|&quot;interface/firewall/system control&quot;| NETLINK
+    NETLINK --&gt;|&quot;kernel events and state&quot;| KERNEL
+    RC --&gt;|&quot;generates configs/scripts&quot;| FSIPC
+    SERVICES --&gt;|&quot;read/write configs/state/locks&quot;| FSIPC
+    HTTPD --&gt;|&quot;HTTP/HTTPS&quot;| EXTERNAL
+    SERVICES --&gt;|&quot;network protocols/services&quot;| EXTERNAL</pre></figure>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Purpose</th>
+<th>Key evidence/components</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>NVRAM config bus</strong></td>
+<td>Persistent/shared configuration state read/written by most components.</td>
+<td><code>nvram/</code> (<code>/dev/nvram</code>, ioctl+mmap); <code>shared/</code> NVRAM helpers; <code>httpd</code>, <code>rc</code>, services, wireless, USB, VPN all use <code>nvram_get/set/unset/match</code>.</td>
+</tr>
+<tr>
+<td><strong>notify_rc / rc service bus</strong></td>
+<td>Request service start/stop/restart/apply actions through <code>rc</code>.</td>
+<td><code>shared/notify_rc.h</code>; <code>rc/services.c</code> <code>notify_rc()</code>; <code>rc/init.c</code> handles <code>SIGUSR1</code> -&gt; <code>handle_notifications()</code>.</td>
+</tr>
+<tr>
+<td><strong>Signals</strong></td>
+<td>Daemon lifecycle, reload, shutdown, watchdog.</td>
+<td><code>init.c</code> handles <code>SIGUSR1/SIGUSR2/SIGHUP/SIGINT/SIGTERM/SIGQUIT</code>; many daemons stopped via <code>killall_tk</code>, <code>kill_pidfile_s</code>.</td>
+</tr>
+<tr>
+<td><strong>PID files / process control</strong></td>
+<td>Track running daemons and send signals.</td>
+<td><code>/var/run/*.pid</code>, <code>shared/shutils.h</code> pid helpers, <code>xstart/_eval/kill_pidfile*</code>.</td>
+</tr>
+<tr>
+<td><strong>Unix domain sockets</strong></td>
+<td>Local IPC between daemons/helpers.</td>
+<td><code>cfg_mnt</code> <code>/var/run/cfgmnt_ipc_socket</code>; <code>aaews</code> <code>/var/run/aaews_ipc_socket</code>; <code>nt_center</code> event socket API; <code>networkmap</code>/local control sockets in some components.</td>
+</tr>
+<tr>
+<td><strong>Netlink / ioctl / wl IOVAR</strong></td>
+<td>Kernel/network/wireless control and events.</td>
+<td>iptables/iproute2/tc netlink; wireless wl ioctl/IOVAR; RT_WIFI private ioctl in 802.1x; hotplug2/udev netlink uevents.</td>
+</tr>
+<tr>
+<td><strong>Shared memory / files</strong></td>
+<td>Fast local state sharing and generated config.</td>
+<td><code>networkmap</code> SHM keys and <code>/tmp</code>/<code>/jffs</code> JSON/lock files; generated configs in <code>/etc</code>, <code>/tmp</code>, <code>/var/run</code>; dnsmasq/miniupnpd/samba/vsftpd configs.</td>
+</tr>
+<tr>
+<td><strong>HTTP/CGI/local APIs</strong></td>
+<td>Admin UI and local service APIs.</td>
+<td><code>httpd</code> serves <code>www/</code>; backend handlers call NVRAM/rc; some daemons expose local HTTP/status interfaces.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="core-control-plane">Core Control Plane</h2>
+<figure class="gm-diagram" role="group" aria-label="Architecture diagram" tabindex="0"><pre class="mermaid">flowchart LR
+    classDef proprietary fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#111;
+    classDef external fill:#f8f9fa,stroke:#495057,color:#111;
+
+    ADMIN[&quot;Admin Browser\nUI/operator&quot;]:::external
+    HTTPD[&quot;httpd\nEmbedded web admin server\nCGI/ASP/EJ, auth, config pages&quot;]
+    WWW[&quot;www/\nASP/HTML/JS UI assets&quot;]
+    RC[&quot;rc\nInit/service orchestrator\nboot, lifecycle, apply config&quot;]
+    NVRAM[&quot;nvram/libnvram\nPersistent key-value config store\n/dev/nvram ioctl+mmap&quot;]
+    SHARED[&quot;shared/libshared\nCommon helpers\nnvram wrappers, notify_rc, pid/signal utils&quot;]:::proprietary
+    CFG[&quot;cfg_mnt\nAiMesh config sync/management\ncfg_server/client/reportstatus&quot;]:::proprietary
+    NTC[&quot;nt_center\nNotification Center\nevent storage/push/mail&quot;]
+    NMAP[&quot;networkmap\nClient discovery/topology\nasusdiscovery/arpstorm&quot;]:::proprietary
+    INF[&quot;infosvr\nASUS device discovery responder&quot;]
+    SYS[&quot;sysstate\nSystem state/log helpers\nsysstate/asuslog&quot;]:::proprietary
+    EVT[&quot;eventd\nEvent daemon&quot;]:::proprietary
+    ARBD[&quot;asus_rbd\nRouter Boost daemon&quot;]:::proprietary
+    ROM[&quot;rom/\nROMFS defaults/scripts/certs&quot;]
+    KERN[&quot;Kernel/proc/sysfs/dev\nplatform services&quot;]:::external
+
+    ADMIN --&gt;|&quot;HTTP/HTTPS config/status requests&quot;| HTTPD
+    HTTPD --&gt;|&quot;serves UI templates/assets&quot;| WWW
+    HTTPD --&gt;|&quot;reads/writes config keys&quot;| NVRAM
+    HTTPD --&gt;|&quot;notify_rc / rc service apply-restart&quot;| RC
+    RC --&gt;|&quot;reads/writes config state&quot;| NVRAM
+    RC --&gt;|&quot;uses shared APIs/helpers&quot;| SHARED
+    RC --&gt;|&quot;loads defaults/scripts/certs&quot;| ROM
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| CFG
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| NTC
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| NMAP
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| INF
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| SYS
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| EVT
+    RC --&gt;|&quot;start/stop/manage daemon&quot;| ARBD
+    CFG &lt;--&gt;|&quot;Unix IPC /var/run/cfgmnt_ipc_socket\nJSON config/event sync&quot;| RC
+    CFG &lt;--&gt;|&quot;reads/writes config/state&quot;| NVRAM
+    NTC &lt;--&gt;|&quot;event socket send_notify_event/socketpath&quot;| RC
+    NMAP --&gt;|&quot;shared memory SHMKEY_*, /tmp,/jffs JSON/lock files&quot;| NMAP
+    NMAP &lt;--&gt;|&quot;reads/writes discovery/config state&quot;| NVRAM
+    INF --&gt;|&quot;UDP discovery responses port 9999&quot;| ADMIN
+    INF &lt;--&gt;|&quot;reads identity/network config&quot;| NVRAM
+    SYS &lt;--&gt;|&quot;status/log data, respipc&quot;| RC
+    EVT &lt;--&gt;|&quot;event bus&quot;| RC
+    ARBD &lt;--&gt;|&quot;RouterBoost/AiMesh/QoS state&quot;| NVRAM
+    NVRAM &lt;--&gt;|&quot;ioctl+mmap NVRAM_MAGIC&quot;| KERN
+    SHARED --&gt;|&quot;notify_rc API, pid/signal/file lock helpers&quot;| RC</pre></figure>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Application(s)</th>
+<th>Purpose</th>
+<th>Key connections</th>
+<th>NVRAM keys/prefixes</th>
+<th>IPC / bus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rc/</code></td>
+<td><code>rc</code> (multi-call), service handlers</td>
+<td>Central init/service orchestrator; boot, service lifecycle, firewall/network/wireless/USB orchestration.</td>
+<td>Invokes/controls almost all daemons; called by <code>notify_rc</code>, httpd/CLI/scripts; reads kernel/proc/sysfs.</td>
+<td>Global config bus consumer: <code>wl*</code>, <code>wan*</code>, <code>lan*</code>, <code>dhcp*</code>, <code>ddns*</code>, <code>vpn*</code>, <code>usb*</code>, <code>fw_*</code>, feature flags; many service-specific keys.</td>
+<td><code>notify_rc</code>, signals (<code>SIGUSR1</code> notifications), pidfiles, <code>eval/xstart</code>, scripts in <code>/tmp</code>/<code>/etc</code>, NVRAM.</td>
+</tr>
+<tr>
+<td><code>nvram/</code></td>
+<td><code>libnvram.so</code>, <code>libnvram.a</code>, <code>nvram</code> CLI</td>
+<td>NVRAM user-space access library and CLI.</td>
+<td>Linked by nearly all components; kernel nvram driver.</td>
+<td>Owns all NVRAM key/value storage generically.</td>
+<td><code>/dev/nvram</code> or MTD char device, ioctl, <code>mmap(MAP_SHARED)</code>, NVRAM_MAGIC.</td>
+</tr>
+<tr>
+<td><code>shared/</code></td>
+<td><code>libshared</code>, <code>notify_rc.o</code>, <code>tcode.o</code></td>
+<td>Common utility/library: NVRAM helpers, process control, notify_rc, board/model helpers.</td>
+<td>Linked by rc/httpd/networkmap/infosvr/nt_center/cfg_mnt/sysstate and many others.</td>
+<td>NVRAM helper APIs/defaults; no single prefix owner.</td>
+<td><code>notify_rc</code> API, pidfile/signal helpers, semaphores/file locks, shared utilities.</td>
+</tr>
+<tr>
+<td><code>httpd/</code></td>
+<td><code>httpd</code></td>
+<td>Embedded web admin server, CGI/ASP/EJ, auth, config pages.</td>
+<td>Serves <code>www/</code>; reads/writes NVRAM; triggers rc service actions; uses shared/libs.</td>
+<td>UI/config NVRAM fields via <code>nvram_f.c</code>; auth/session/page-specific keys.</td>
+<td>HTTP/HTTPS sockets, CGI/ASP in-process, NVRAM, notify_rc/rc commands, <code>/tmp</code> state files.</td>
+</tr>
+<tr>
+<td><code>www/</code></td>
+<td>ASP/HTML/JS/CSS assets</td>
+<td>Web UI pages/templates.</td>
+<td>Rendered by <code>httpd</code>; form posts to httpd handlers.</td>
+<td>Page-driven NVRAM fields.</td>
+<td>HTTP to <code>httpd</code>; no daemon IPC.</td>
+</tr>
+<tr>
+<td><code>rom/</code></td>
+<td>ROMFS payload/scripts/certs</td>
+<td>Static image content installed to rootfs.</td>
+<td>Consumed by rc/httpd/services; <code>webs_scripts/merlin_webs_update.sh</code> updater.</td>
+<td>Runtime scripts may read/write NVRAM.</td>
+<td>File-based payload; runtime via scripts/NVRAM/rc.</td>
+</tr>
+<tr>
+<td><code>cfg_mnt/</code></td>
+<td><code>cfg_server</code>, <code>cfg_client</code>, <code>cfg_reportstatus</code>, <code>libcfgmnt.so</code></td>
+<td>AiMesh/config sync/management (capability, param, event, onboarding, etc.).</td>
+<td>Links shared/nvram/json-c/openssl/networkmap/nt_center/wlc_nt/amas/lldpd as configured.</td>
+<td>Domain-specific config; NVRAM + JSON payloads.</td>
+<td>Unix socket <code>/var/run/cfgmnt_ipc_socket</code>, JSON, SSL/pthread, file locks.</td>
+</tr>
+<tr>
+<td><code>sysstate/</code></td>
+<td><code>sysstate</code>, <code>asuslog</code></td>
+<td>System state/log/status helpers (prebuilt).</td>
+<td>Linked with shared/nvram/json-c; queried by UI/services.</td>
+<td>System/log state; NVRAM via shared libs.</td>
+<td><code>respipc.o</code> suggests IPC; files/procfs/sysinfo; prebuilt.</td>
+</tr>
+<tr>
+<td><code>networkmap/</code></td>
+<td><code>networkmap</code>, <code>asusdiscovery</code>, <code>arpstorm</code>, <code>find_cap</code></td>
+<td>Client discovery/topology/network map.</td>
+<td>UI/AiMesh; links shared/nvram/json-c/openssl/sqlite/cfg_mnt/bwdpi as configured.</td>
+<td>NVRAM via shared; state in files/DB/SHM.</td>
+<td>Shared memory keys (<code>SHMKEY_*</code>), <code>/tmp</code>/<code>/jffs</code> JSON/lock files, ARP/network scanning.</td>
+</tr>
+<tr>
+<td><code>infosvr/</code></td>
+<td><code>infosvr</code></td>
+<td>ASUS device discovery responder.</td>
+<td>Discovery utilities/apps; links shared/nvram.</td>
+<td><code>lan_hwaddr</code>, <code>lan_netmask</code>, <code>firmver</code>, <code>buildno</code>, model/product, AMAS-related.</td>
+<td>UDP datagram socket port 9999, signals.</td>
+</tr>
+<tr>
+<td><code>nt_center/</code></td>
+<td><code>nt_center</code>, <code>Notify_Event2NC</code>, <code>nt_monitor</code>, <code>libnt</code></td>
+<td>Notification Center event/storage/push/mail.</td>
+<td>Started by rc; used by httpd/UI and components emitting notifications.</td>
+<td>Notification settings via NVRAM/shared.</td>
+<td>Event socket API <code>send_notify_event/socketpath</code>, sqlite DB, file locks, daemon processes.</td>
+</tr>
+<tr>
+<td><code>eventd/</code></td>
+<td><code>eventd</code></td>
+<td>Event daemon (prebuilt).</td>
+<td>Started by rc on BCM builds.</td>
+<td>NVRAM-driven (not source-visible).</td>
+<td>Daemon IPC (prebuilt).</td>
+</tr>
+<tr>
+<td><code>asus_rbd/</code></td>
+<td><code>asus_rbd</code></td>
+<td>ASUS Router Boost daemon (prebuilt).</td>
+<td>Started by rc when RouterBoost/QoS/AiMesh conditions allow.</td>
+<td><code>re_rb_enable</code>, RouterBoost/QoS/AiMesh state.</td>
+<td>Process managed by rc; internal IPC prebuilt.</td>
+</tr>
+<tr>
+<td><code>libbcm/</code></td>
+<td><code>libbcm.so</code></td>
+<td>Broadcom non-GPL shared platform helpers.</td>
+<td>Linked by rc and Broadcom components.</td>
+<td>No direct owner.</td>
+<td>Shared library calls.</td>
+</tr>
+<tr>
+<td><code>libbcmcrypto/</code></td>
+<td><code>libbcmcrypto.so</code></td>
+<td>Broadcom crypto shared library.</td>
+<td>Linked by security/network/platform components.</td>
+<td>No NVRAM owner.</td>
+<td>Shared library calls.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="networking-services">Networking Services</h2>
+<figure class="gm-diagram" role="group" aria-label="Architecture diagram" tabindex="0"><pre class="mermaid">flowchart TB
+    classDef proprietary fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#111;
+    classDef external fill:#f8f9fa,stroke:#495057,color:#111;
+
+    RC[&quot;rc\nNetwork service orchestrator&quot;]
+    NVRAM[&quot;NVRAM config bus\nwan*/lan*/dhcp*/dns*/ipv6*/upnp*/qos*&quot;]
+    KERN[&quot;Kernel netfilter/netlink&quot;]:::external
+
+    subgraph DNSDHCP[&quot;DNS / DHCP / IPv6&quot;]
+        DNSM[&quot;dnsmasq\nDNS forwarder/cache, DHCPv4/v6, RA&quot;]
+        D6[&quot;odhcp6c\nDHCPv6 client/PD&quot;]
+        R6[&quot;6relayd\nIPv6 relay/ND proxy&quot;]
+        DFW[&quot;dhcpfwd\nDHCP relay/helper&quot;]
+    end
+
+    subgraph WANPPP[&quot;WAN / PPP / Tunnels&quot;]
+        PPP[&quot;pppd\nPPP engine&quot;]
+        PPOE[&quot;rp-pppoe\nPPPoE plugin/relay&quot;]
+        XL2[&quot;xl2tpd / rp-l2tp\nL2TP daemons&quot;]
+        PPTP[&quot;pptpd / accel-pptpd / pptp-client\nPPTP server/client&quot;]
+    end
+
+    subgraph ROUTEFW[&quot;Routing / Firewall / QoS&quot;]
+        IPT[&quot;iptables/ip6tables/ipset/ebtables\nFirewall, NAT, mangle, sets&quot;]
+        IPROUTE[&quot;iproute2/tc/bridge/vlan/ifenslave\nRouting, QoS, interfaces&quot;]
+        QOS[&quot;qosmgmtd/rstats\nQoS orchestration and stats&quot;]
+        IGMP[&quot;igmpproxy/udpxy\nMulticast proxy / UDP-HTTP&quot;]
+    end
+
+    subgraph DISC[&quot;Discovery / Diagnostics&quot;]
+        UPNP[&quot;miniupnpd(-igdv2)\nUPnP IGD/NAT-PMP/PCP&quot;]
+        LLDP[&quot;lldpd\nLLDP discovery/MAP&quot;]
+        MDNS[&quot;avahi/mDNSResponder\nmDNS/DNS-SD&quot;]
+        DIAG[&quot;tcpdump/traceroute/ethtool/dns_ping\nnetstat-nat/conntrack\nDiagnostics/tools&quot;]
+    end
+
+    RC --&gt;|&quot;start/stop/restart, notify_rc, pid/signal&quot;| DNSM
+    RC --&gt;|&quot;start/stop WAN IPv6 client&quot;| D6
+    RC --&gt;|&quot;start/stop IPv6 relay/service&quot;| R6
+    RC --&gt;|&quot;spawn/kill DHCP relay&quot;| DFW
+    RC --&gt;|&quot;start/stop PPP sessions&quot;| PPP
+    RC --&gt;|&quot;configure/start tunnel daemons&quot;| XL2
+    RC --&gt;|&quot;configure/start PPTP services&quot;| PPTP
+    RC --&gt;|&quot;generate/apply rules, iptables-restore&quot;| IPT
+    RC --&gt;|&quot;ip/tc/bridge commands&quot;| IPROUTE
+    RC --&gt;|&quot;start/stop/restart QoS services&quot;| QOS
+    RC --&gt;|&quot;start/stop multicast proxy&quot;| IGMP
+    RC --&gt;|&quot;start/stop/reload UPnP&quot;| UPNP
+    RC --&gt;|&quot;start/configure LLDP&quot;| LLDP
+    RC --&gt;|&quot;start/stop mDNS&quot;| MDNS
+
+    DNSM &lt;--&gt;|&quot;reads dhcp/dns/lan/ipv6 keys&quot;| NVRAM
+    D6 &lt;--&gt;|&quot;reads wan*_ipv6*/ipv6_* keys&quot;| NVRAM
+    R6 &lt;--&gt;|&quot;reads ipv6_service/lan_ifname/SDN keys&quot;| NVRAM
+    PPP &lt;--&gt;|&quot;reads wan%d_* PPP/auth/MTU keys&quot;| NVRAM
+    IPT &lt;--&gt;|&quot;reads fw_*/vts_*/upnp_*/wan*/lan* keys&quot;| NVRAM
+    UPNP &lt;--&gt;|&quot;reads upnp_*/ports/vts keys&quot;| NVRAM
+    QOS &lt;--&gt;|&quot;reads qos_*/bandwidth/rule keys&quot;| NVRAM
+
+    PPOE --&gt;|&quot;pppd plugin / PPPoE session&quot;| PPP
+    PPTP --&gt;|&quot;pppd control/scripts&quot;| PPP
+    XL2 --&gt;|&quot;pppd control/scripts&quot;| PPP
+    D6 --&gt;|&quot;DHCPv6 lease/script updates&quot;| RC
+    DNSM --&gt;|&quot;resolv.conf/hosts/dhcp leases in /tmp,/etc&quot;| RC
+    IGMP --&gt;|&quot;spawns/manages udpxy process&quot;| RC
+    IPT --&gt;|&quot;netfilter rules for NAT/forward/filter&quot;| KERN
+    IPROUTE --&gt;|&quot;netlink route/qdisc/link/addr&quot;| KERN
+    DIAG --&gt;|&quot;procfs/netlink/ioctl packet capture&quot;| KERN</pre></figure>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Application(s)</th>
+<th>Purpose</th>
+<th>Key connections</th>
+<th>NVRAM keys/prefixes</th>
+<th>IPC / bus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dnsmasq/</code></td>
+<td><code>dnsmasq</code></td>
+<td>DNS forwarder/cache, DHCPv4/v6, RA.</td>
+<td>rc start/stop/restart; WAN/LAN/UDHCPC/OpenVPN/WireGuard/dnsfilter/stubby hooks.</td>
+<td><code>dhcp_*</code>, <code>dhcpd_*</code>, <code>lan_*</code>, <code>dns_*</code>, <code>dnssec_*</code>, <code>ipv6_*</code>, <code>dnsfilter_*</code>, <code>yadns_*</code>.</td>
+<td>notify_rc, pid <code>/var/run/dnsmasq.pid</code>, <code>/etc/dnsmasq.conf</code>, <code>/tmp/resolv.*</code>, DHCP script, script-arp.</td>
+</tr>
+<tr>
+<td><code>dhcpfwd/</code></td>
+<td><code>dhcpfwd</code></td>
+<td>DHCP forwarding/relay (CHT/WAN scenarios).</td>
+<td>Started by rc WAN logic.</td>
+<td><code>lan_ifname</code>, WAN interface.</td>
+<td>Process spawn/kill.</td>
+</tr>
+<tr>
+<td><code>pppd/</code></td>
+<td><code>pppd</code></td>
+<td>PPP daemon for PPPoE/PPTP/L2TP/3G.</td>
+<td>rc WAN, rp-pppoe/xl2tpd/pptp plugins, firewall/WAN state.</td>
+<td><code>wan%d_*</code> PPP/auth/MTU/MRU/idle.</td>
+<td>pidfiles, <code>/tmp/ppp*</code>/<code>/etc/ppp</code>, signals.</td>
+</tr>
+<tr>
+<td><code>rp-pppoe/</code></td>
+<td>pppoe plugin/relay</td>
+<td>PPPoE userland/plugin/relay.</td>
+<td>pppd PPPoE sessions; rc pppoe relay.</td>
+<td><code>wan*_pppoe_*</code>, <code>pppoerelay_*</code>.</td>
+<td>pppd plugin/process.</td>
+</tr>
+<tr>
+<td><code>rp-l2tp/</code></td>
+<td>L2TP components</td>
+<td>L2TP userspace implementation.</td>
+<td>WAN/VPN L2TP flows (build-dependent).</td>
+<td><code>wan*_proto</code>, L2TP/VPN keys.</td>
+<td>config/pid/sockets (build-dependent).</td>
+</tr>
+<tr>
+<td><code>xl2tpd/</code></td>
+<td><code>xl2tpd</code></td>
+<td>L2TP daemon/control.</td>
+<td>pppd, firewall, rc VPN/WAN.</td>
+<td><code>l2tp*</code>, VPN/WAN keys.</td>
+<td>control socket/pidfile/config.</td>
+</tr>
+<tr>
+<td><code>accel-pptp/</code>, <code>accel-pptpd/</code></td>
+<td>PPTP accel modules/server</td>
+<td>Accelerated PPTP/PPTP VPN server.</td>
+<td>rc VPN server integration.</td>
+<td><code>pptpd_*</code>.</td>
+<td>config in <code>/tmp/pptpd/*</code>, signals.</td>
+</tr>
+<tr>
+<td><code>pptpd/</code></td>
+<td><code>pptpd</code></td>
+<td>PPTP VPN server.</td>
+<td><code>rc/vpn.c</code>, <code>services.c</code>.</td>
+<td><code>pptpd_enable/clientlist/chap/mppe/radius/*</code>.</td>
+<td><code>/tmp/pptpd/*.conf</code>, pid/log files.</td>
+</tr>
+<tr>
+<td><code>odhcp6c/</code></td>
+<td><code>odhcp6c</code></td>
+<td>DHCPv6 client/PD.</td>
+<td>rc udhcpc/wan/multiwan IPv6.</td>
+<td><code>ipv6_*</code>, <code>wan*_ipv6_*</code>.</td>
+<td>pid <code>/var/run/odhcp6c.&lt;if&gt;.pid</code>, script <code>/tmp/dhcp6c</code>.</td>
+</tr>
+<tr>
+<td><code>6relayd/</code></td>
+<td><code>6relayd</code></td>
+<td>IPv6 relay/ND proxy/server helper.</td>
+<td>rc WAN/multiwan IPv6/service.</td>
+<td><code>ipv6_service</code>, <code>lan_ifname</code>, multilan/SDN mappings.</td>
+<td>pid <code>/var/run/6relayd.&lt;if&gt;.pid</code>, process signals.</td>
+</tr>
+<tr>
+<td><code>ndisc6/</code></td>
+<td><code>ndisc6</code>, <code>rdisc6</code></td>
+<td>IPv6 ND utilities.</td>
+<td>diagnostics/scripts.</td>
+<td>CLI args/WAN state.</td>
+<td>CLI tools.</td>
+</tr>
+<tr>
+<td><code>igmpproxy/</code></td>
+<td><code>igmpproxy</code></td>
+<td>IGMP multicast proxy.</td>
+<td>rc WAN, udpxy, firewall multicast rules.</td>
+<td><code>mr_enable_x</code>, <code>mr_altnet_x</code>, <code>udpxy_*</code>, <code>switch_stb_x</code>.</td>
+<td><code>/tmp/igmpproxy.conf</code>, postconf hooks, process kill.</td>
+</tr>
+<tr>
+<td><code>udpxy/</code></td>
+<td><code>udpxy</code></td>
+<td>UDP-to-HTTP multicast proxy.</td>
+<td>started by igmpproxy flow; firewall rules.</td>
+<td><code>udpxy_enable_x/if_alt/clients</code>.</td>
+<td>spawned process, killall_tk.</td>
+</tr>
+<tr>
+<td><code>miniupnpd/</code>, <code>miniupnpd-igdv2/</code></td>
+<td><code>miniupnpd</code></td>
+<td>UPnP IGD/NAT-PMP/PCP.</td>
+<td>rc services, firewall PUPNP/FUPNP/VUPNP, WAN selection.</td>
+<td><code>upnp_*</code>, <code>vts_*</code>, <code>http/https</code> ports, <code>aurasync_enable</code>.</td>
+<td>notify_rc, <code>/etc/upnp/config</code>, <code>/tmp/upnp.leases</code>, SIGUSR1 reload.</td>
+</tr>
+<tr>
+<td><code>lldpd*</code></td>
+<td><code>lldpd</code>, <code>lldpcli</code></td>
+<td>LLDP discovery; AiMesh/Ethernet backhaul/MAP.</td>
+<td>rc services/lan, amas/MAP role.</td>
+<td><code>lan_ifname(s)</code>, <code>sw_mode</code>, <code>cfg_master</code>.</td>
+<td>lldpd process, lldpcli configure, signals.</td>
+</tr>
+<tr>
+<td><code>avahi/</code></td>
+<td><code>avahi-daemon</code></td>
+<td>mDNS/DNS-SD.</td>
+<td>rc services, USB/timemachine/media discovery.</td>
+<td>mdns/timemachine/media keys.</td>
+<td>avahi-daemon.conf, postconf, process signals.</td>
+</tr>
+<tr>
+<td><code>mDNSResponder/</code></td>
+<td><code>mDNSResponder</code></td>
+<td>Apple mDNS/DNS-SD alternative.</td>
+<td>feature/build-specific.</td>
+<td>build-specific.</td>
+<td>Unix control sockets/process.</td>
+</tr>
+<tr>
+<td><code>iptables*</code></td>
+<td><code>iptables</code>, <code>ip6tables</code>, <code>iptables-restore</code></td>
+<td>IPv4/IPv6 firewall/NAT/mangle.</td>
+<td>rc/firewall.c central; VPN, UPnP, DPI, parental control.</td>
+<td><code>fw_*</code>, <code>vts_*</code>, <code>upnp_*</code>, <code>mr_enable_x</code>, WAN/LAN keys.</td>
+<td>netfilter netlink, rule files in <code>/tmp</code>, restore commands.</td>
+</tr>
+<tr>
+<td><code>ipset*</code></td>
+<td><code>ipset</code></td>
+<td>IP set management for firewall/DPI.</td>
+<td>firewall/DNSFilter/AiProtection/bwdpi.</td>
+<td>feature-dependent set names/keys.</td>
+<td>ipset CLI, consumed by iptables.</td>
+</tr>
+<tr>
+<td><code>ebtables*</code></td>
+<td><code>ebtables</code></td>
+<td>Bridge frame filtering/NAT/marking.</td>
+<td>rc common/gn_wbl, guest/WSS isolation.</td>
+<td><code>lan_ipaddr</code>, guest/WL interface, gn_wbl/WSS settings.</td>
+<td>ebtables commands, kernel bridge netfilter.</td>
+</tr>
+<tr>
+<td><code>iproute2*</code></td>
+<td><code>ip</code>, <code>tc</code>, <code>bridge</code>, <code>ss</code></td>
+<td>Routing, interfaces, QoS/tc.</td>
+<td>rc network/qos/scripts.</td>
+<td>routing/QoS/WAN/LAN keys.</td>
+<td>netlink.</td>
+</tr>
+<tr>
+<td><code>conntrack/</code></td>
+<td>conntrack tools</td>
+<td>Conntrack inspection/management.</td>
+<td>diagnostics/firewall helpers.</td>
+<td>N/A.</td>
+<td>nf_conntrack netlink/procfs.</td>
+</tr>
+<tr>
+<td><code>bridge*</code>, <code>vlan/</code></td>
+<td><code>brctl</code>, vlan tools</td>
+<td>Bridge/VLAN config.</td>
+<td>LAN/guest/VLAN/SDN setup.</td>
+<td><code>lan_ifname(s)</code>, <code>vlan_*</code>, <code>switch_wantag</code>.</td>
+<td>ioctl/netlink.</td>
+</tr>
+<tr>
+<td><code>tcpdump*</code>, <code>traceroute*</code>, <code>ethtool*</code>, <code>netstat-nat</code>, <code>dns_ping/</code></td>
+<td>diagnostics tools</td>
+<td>Packet capture, path/link/NAT/DNS diagnostics.</td>
+<td>UI/rc/scripts.</td>
+<td>debug/capture args.</td>
+<td>CLI, procfs/netlink/ioctl.</td>
+</tr>
+<tr>
+<td><code>rstats/</code></td>
+<td><code>rstats</code></td>
+<td>Bandwidth/statistics collection.</td>
+<td>rc services, UI.</td>
+<td><code>rstats_new</code>, rstats enable/path settings.</td>
+<td>pid/process, stats files in tmp/JFFS/USB.</td>
+</tr>
+<tr>
+<td><code>ifenslave/</code></td>
+<td><code>ifenslave</code></td>
+<td>Interface bonding.</td>
+<td>bonding/LACP setups.</td>
+<td>bonding config.</td>
+<td>ioctl/netlink.</td>
+</tr>
+<tr>
+<td><code>quagga/</code>, <code>zebra/</code></td>
+<td>routing daemons</td>
+<td>Optional dynamic routing.</td>
+<td>build/config dependent.</td>
+<td>routing config keys.</td>
+<td>vty sockets, pidfiles, config files.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="wireless-and-aimesh">Wireless and AiMesh</h2>
+<figure class="gm-diagram" role="group" aria-label="Architecture diagram" tabindex="0"><pre class="mermaid">flowchart LR
+    classDef proprietary fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#111;
+    classDef external fill:#f8f9fa,stroke:#495057,color:#111;
+
+    RC[&quot;rc / wireless.c / services.c\nWireless service orchestrator&quot;]
+    NVRAM[&quot;NVRAM config bus\nwl*, amas_*, wps_*, hapd_*, ssid/security/channel keys&quot;]
+
+    subgraph AUTH[&quot;Auth / WPS / Event&quot;]
+        EAP[&quot;802.1x rtdot1xd\nRT_WIFI 802.1X authenticator/RADIUS relay&quot;]
+        WPA[&quot;wpa_supplicant/wpa_cli\nWPA/802.1X supplicant&quot;]
+        WPS[&quot;wsc_upnp / wpsaide / wps-broadcom\nWPS UPnP/control helpers&quot;]
+        WLEV[&quot;wlceventd\nBroadcom wireless event daemon&quot;]:::proprietary
+        WLCNT[&quot;wlc_nt/wlc_monitor\nWireless notification/monitor&quot;]:::proprietary
+    end
+
+    subgraph MESH[&quot;AiMesh / Steering&quot;]
+        AMAS[&quot;amas-utils + AMAS services\nAiMesh library/orchestration\nbhctrl/lanctrl/ssd/status/misc&quot;]:::proprietary
+        BSD[&quot;bsd\nBroadcom Band Steering Daemon&quot;]:::proprietary
+        MAPD[&quot;mapd\nMediatek MAP/EasyMesh 1905+WAPP&quot;]
+        ASD[&quot;asd / asd2.1\nASUS feature/security daemon&quot;]:::proprietary
+        AAE[&quot;aaews/mastiff/aaeuac\nAAE/AiCloud service&quot;]:::proprietary
+    end
+
+    WLDRV[&quot;Broadcom/RT_WIFI driver stack\nwl/dhd/ioctl/netlink/events&quot;]:::proprietary
+    KERN[&quot;Kernel / netlink / ioctl&quot;]:::external
+    EXT[&quot;External RADIUS / clients&quot;]:::external
+
+    RC --&gt;|&quot;start/stop/restart notify_rc, signals&quot;| EAP
+    RC --&gt;|&quot;start_hapd_wpasupp / stop_wpa_supplicant&quot;| WPA
+    RC --&gt;|&quot;start_wps/stop_wps/wps_pbcd/wpsaide&quot;| WPS
+    RC --&gt;|&quot;start/stop wlceventd&quot;| WLEV
+    RC --&gt;|&quot;start/stop wlc_nt/wlc_monitor&quot;| WLCNT
+    RC --&gt;|&quot;start/stop amas_* services&quot;| AMAS
+    RC --&gt;|&quot;start/stop bsd, gen_bcmbsd_def_policy&quot;| BSD
+    RC --&gt;|&quot;start/stop asd&quot;| ASD
+    RC --&gt;|&quot;aaews sdk init/reg/unreg dispatch&quot;| AAE
+
+    EAP --&gt;|&quot;RT_PRIV_IOCTL OID_802_DOT1X_*, raw EAPOL sockets&quot;| WLDRV
+    WPA --&gt;|&quot;wpa control sockets, driver ops&quot;| WLDRV
+    WPS --&gt;|&quot;ioctl_sock + netlink/msg queue, UPnP&quot;| WLDRV
+    WLEV --&gt;|&quot;eventfd/local loopback, wl private events&quot;| WLDRV
+    WLCNT --&gt;|&quot;libwlc_nt_client event/notification IPC&quot;| WLEV
+    AMAS --&gt;|&quot;amas APIs, LLDP binding, /tmp/misc.json&quot;| RC
+    AMAS &lt;--&gt;|&quot;amas_* service-ready/bdl keys&quot;| NVRAM
+    BSD --&gt;|&quot;wl/wlcsm band-steering policy/control&quot;| WLDRV
+    MAPD --&gt;|&quot;1905/WAPP/dot11 interfaces, /etc/map*&quot;| WLDRV
+    ASD --&gt;|&quot;libasd.so plugin API&quot;| RC
+    AAE --&gt;|&quot;Unix IPC /var/run/aaews_ipc_socket&quot;| RC
+
+    RC &lt;--&gt;|&quot;reads/writes wl/amas/wps/hapd config&quot;| NVRAM
+    WLDRV --&gt;|&quot;ioctl/netlink/driver events&quot;| KERN
+    EAP --&gt;|&quot;RADIUS UDP auth packets&quot;| EXT
+    WPA --&gt;|&quot;802.1X/EAPOL authentication&quot;| EXT</pre></figure>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Application(s)</th>
+<th>Purpose</th>
+<th>Key connections</th>
+<th>NVRAM keys/prefixes</th>
+<th>IPC / bus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>802.1x/</code></td>
+<td><code>rtdot1xd</code></td>
+<td>RT_WIFI IEEE 802.1X authenticator/relay to external RADIUS.</td>
+<td>rc <code>start_8021x/stop_8021x</code>; RT_WIFI driver; RADIUS server.</td>
+<td>No direct nvram; driver config via ioctl/OID; RADIUS params in driver config.</td>
+<td>RT_PRIV_IOCTL, raw <code>PF_PACKET</code> sockets (ETH_P_ALL/PRE_AUTH), UDP RADIUS, eloop.</td>
+</tr>
+<tr>
+<td><code>asd/</code></td>
+<td><code>asd</code>, <code>libasd.so</code> (prebuilt)</td>
+<td>ASUS security/feature daemon (prebuilt; feature domain not fully source-visible).</td>
+<td>rc <code>start_asd/stop_asd</code>; loads <code>libasd.so</code>.</td>
+<td>NVRAM likely (links libnvram), not source-visible.</td>
+<td>Process start/stop, pid <code>/var/run/asd.pid</code>, shared lib plugin API.</td>
+</tr>
+<tr>
+<td><code>asd2.1/</code></td>
+<td>prebuilt variant</td>
+<td>Model-specific ASD 2.1 variant (prebuilt).</td>
+<td>packaging/build selection.</td>
+<td>Unknown (prebuilt).</td>
+<td>Unknown (prebuilt).</td>
+</tr>
+<tr>
+<td><code>amas-utils/</code></td>
+<td><code>libamas-utils</code>/helpers</td>
+<td>AiMesh AMAS utility/library APIs (onboarding, role/cost/RSSI, LLDP binding, misc info).</td>
+<td>rc AMAS services, cfg_mnt, nt_center, conn_diag, lldpd.</td>
+<td><code>amas_bdlkey</code>, <code>amas_bhctrl_service_ready</code>, <code>amas_lanctrl_service_ready</code>, <code>amas_misc_service_ready</code>, <code>amas_bdl_wanstate</code>, raw <code>amas_bdl</code>.</td>
+<td>Library calls, <code>/tmp/misc.json</code>, conn_diag IPC socket via <code>amas_cd_ipc_send_event</code>.</td>
+</tr>
+<tr>
+<td><code>aaews/</code></td>
+<td><code>aaews</code>, <code>mastiff</code>, <code>aaeuac</code> (prebuilt)</td>
+<td>AAE/AiCloud/web service component.</td>
+<td>rc aaews commands; nt_center/sqlite/json-c/curl/openssl.</td>
+<td>nat_nvram/aaews-related (prebuilt).</td>
+<td>Unix IPC <code>/var/run/aaews_ipc_socket</code>, pid <code>/tmp/aaews.pid</code>, internal queues.</td>
+</tr>
+<tr>
+<td><code>mapd/</code></td>
+<td><code>mapd</code></td>
+<td>Mediatek MAP/EasyMesh 1905 + WAPP/steering daemon (source present).</td>
+<td>1905 interface, WAPP interface, dot11 interface; MTK scripts.</td>
+<td>Scripted MTK keys: <code>MapEnable</code>, <code>ApCliEnable</code>, <code>BssidNum</code>, <code>MboSupport</code>, <code>PMFMFPC</code>, <code>MapR2Enable</code>, <code>HT_*</code>.</td>
+<td>Unix/global ctrl, eloop, WAPP user interface, 1905 lib, config <code>/etc/map/*</code>, <code>/etc/mapd_strng.conf</code>.</td>
+</tr>
+<tr>
+<td><code>wlceventd/</code></td>
+<td><code>wlceventd</code> (prebuilt)</td>
+<td>Broadcom wireless event daemon.</td>
+<td>rc start/stop; wlceventd/wlc_nt/nt_center integration.</td>
+<td>NVRAM via libnvram (prebuilt).</td>
+<td>eventfd/local loopback, Broadcom wl private events, process signals.</td>
+</tr>
+<tr>
+<td><code>wlc_nt/</code></td>
+<td><code>wlc_nt</code>, <code>wlc_monitor</code>, <code>libwlc_nt_client.so</code></td>
+<td>Wireless notification/monitor component.</td>
+<td>rc start/stop; wlceventd/rc link <code>libwlc_nt_client</code>.</td>
+<td>NVRAM via libnvram (prebuilt).</td>
+<td>client library IPC, process control.</td>
+</tr>
+<tr>
+<td><code>wpa_supplicant/</code></td>
+<td><code>wpa_supplicant</code>, <code>wpa_cli</code></td>
+<td>WPA/802.1X supplicant.</td>
+<td>rc hostapd/wpasupp/wisp flows; wireless auth.</td>
+<td><code>hapd_enable</code>, WISP/wan ifnames, wireless security keys.</td>
+<td>wpa_supplicant control sockets, signals, process orchestration.</td>
+</tr>
+<tr>
+<td><code>wsc_upnp/</code></td>
+<td><code>wsc_upnpd</code>/WPS UPnP</td>
+<td>Ralink WPS UPnP module.</td>
+<td>wireless driver/kernel, UPnP CP/device.</td>
+<td>WPS state in RC/sysdeps (<code>wps_cli_state</code>).</td>
+<td>ioctl socket, netlink/msg queue, UPnP/libupnp, pthread.</td>
+</tr>
+<tr>
+<td><code>bsd/</code></td>
+<td><code>bsd</code> (prebuilt)</td>
+<td>Broadcom Band Steering Daemon.</td>
+<td>rc start/stop; Broadcom wl/wlcsm; AMASDB/policy hooks.</td>
+<td>NVRAM via libnvram (prebuilt).</td>
+<td>process control, Broadcom wl/wlcsm/shared libs.</td>
+</tr>
+<tr>
+<td><code>dhd/</code></td>
+<td>prebuilt DHD support</td>
+<td>Broadcom DHD userspace/support artifact (prebuilt).</td>
+<td>dhd_monitor/wireless stack.</td>
+<td>Unknown (prebuilt).</td>
+<td>driver/userspace interaction (prebuilt).</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="usb-storage-and-apps">USB, Storage, and Apps</h2>
+<figure class="gm-diagram" role="group" aria-label="Architecture diagram" tabindex="0"><pre class="mermaid">flowchart TB
+    classDef proprietary fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#111;
+    classDef external fill:#f8f9fa,stroke:#495057,color:#111;
+
+    RC[&quot;rc/usb.c + services.c\nUSB/storage/app orchestrator&quot;]
+    NVRAM[&quot;NVRAM config bus\nusb_*, enable_ftp/samba/nfsd, dms_*, st_*_mode, acc_*, timemachine_*&quot;]
+    HOT[&quot;hotplug2 / udev\nHotplug event handlers&quot;]
+    KERN[&quot;Kernel / sysfs / block / USB / FUSE / nfsd&quot;]:::external
+
+    subgraph STORAGE[&quot;Storage / Disk&quot;]
+        LIBDISK[&quot;libdisk\nDisk init/mount/share/account/config generation&quot;]
+        FS[&quot;ntfs-3g / e2fsprogs / diskdev_cmds / mtd-utils\nOpen-source filesystem and disk tools&quot;]
+        TUX[&quot;tuxera\nProprietary filesystem stack&quot;]:::proprietary
+    end
+
+    subgraph FILE[&quot;File / Media Sharing&quot;]
+        SMB[&quot;samba-3.6.x_opwrt / sambaclient\nSMB/CIFS server/client&quot;]
+        FTP[&quot;vsftpd-3.x\nFTP server&quot;]
+        NFS[&quot;nfs-utils-1.3.4\nNFS server utilities&quot;]
+        DLNA[&quot;minidlna\nDLNA media server&quot;]
+        WDAV[&quot;lighttpd + webdav_client\nWebDAV/HTTP storage service&quot;]
+        TM[&quot;netatalk-3.0.5\nAFP/Time Machine&quot;]
+    end
+
+    subgraph CLOUD[&quot;Cloud / USB Apps&quot;]
+        AWS[&quot;asuswebstorage\nASUS WebStorage client&quot;]
+        DROP[&quot;dropbox_client\nDropbox sync client&quot;]:::proprietary
+        USBM[&quot;usb-modeswitch / usbmode\nUSB modem/mode utilities&quot;]
+        USBC[&quot;usbclient\nASUS USB client utility&quot;]:::proprietary
+        PRINT[&quot;LPRng\nLPD/USB printer sharing&quot;]
+    end
+
+    RC --&gt;|&quot;notify_rc/start/stop, module load/mount/umount&quot;| HOT
+    RC --&gt;|&quot;start/stop/restart services, generate configs&quot;| SMB
+    RC --&gt;|&quot;start/stop FTP&quot;| FTP
+    RC --&gt;|&quot;start/stop NFS, exportfs&quot;| NFS
+    RC --&gt;|&quot;start/stop/rebuild/rescan DMS&quot;| DLNA
+    RC --&gt;|&quot;start/stop WebDAV&quot;| WDAV
+    RC --&gt;|&quot;start/stop timemachine/afpd&quot;| TM
+    RC --&gt;|&quot;start/stop cloud helpers&quot;| AWS
+    RC --&gt;|&quot;start/stop cloud helpers&quot;| DROP
+    RC --&gt;|&quot;invoke mode switch/client tools&quot;| USBM
+    RC --&gt;|&quot;invoke USB client utility&quot;| USBC
+    RC --&gt;|&quot;manage printer/LPD state&quot;| PRINT
+
+    HOT --&gt;|&quot;netlink uevents -&gt; rule actions&quot;| RC
+    LIBDISK --&gt;|&quot;generates smb.conf, webdav conf, var/share files&quot;| SMB
+    LIBDISK --&gt;|&quot;generates account/share metadata&quot;| FTP
+    LIBDISK --&gt;|&quot;disk/share state files in /tmp/jffs&quot;| RC
+    FS --&gt;|&quot;mount/mkfs/fsck CLI, FUSE/modules&quot;| KERN
+    TUX --&gt;|&quot;proprietary mount/fs modules&quot;| KERN
+    NFS --&gt;|&quot;rpc.nfsd/exportfs, /proc/fs/nfsd, /etc/exports&quot;| KERN
+    SMB &lt;--&gt;|&quot;reads enable_samba/st_samba/acc_* keys&quot;| NVRAM
+    FTP &lt;--&gt;|&quot;reads enable_ftp/st_ftp/acc_* keys&quot;| NVRAM
+    DLNA &lt;--&gt;|&quot;reads dms_* keys&quot;| NVRAM
+    WDAV &lt;--&gt;|&quot;reads st_webdav_mode/webdav keys&quot;| NVRAM
+    TM &lt;--&gt;|&quot;reads timemachine_enable/daapd_enable&quot;| NVRAM
+    PRINT &lt;--&gt;|&quot;reads lprng_*/MFP_busy/u2ec_busyip/lan_ipaddr&quot;| NVRAM
+    LIBDISK &lt;--&gt;|&quot;reads acc_*/usb path/fs keys&quot;| NVRAM
+    RC &lt;--&gt;|&quot;reads/writes usb/storage/service config&quot;| NVRAM</pre></figure>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Application(s)</th>
+<th>Purpose</th>
+<th>Key connections</th>
+<th>NVRAM keys/prefixes</th>
+<th>IPC / bus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>libdisk/</code></td>
+<td>libdisk helpers</td>
+<td>USB disk init/mount/share/account/permission, Samba/WebDAV config generation.</td>
+<td>rc/usb.c, vsftpd, lighttpd, webdav_client.</td>
+<td><code>acc_*</code>, <code>st_samba_mode/force</code>, <code>st_ftp_mode</code>, <code>st_webdav_mode</code>, usb node prefixes, <code>usb_path*_fs_path*</code>.</td>
+<td>var files, generated configs, <code>/tmp/usb.log</code>, sysfs/proc.</td>
+</tr>
+<tr>
+<td><code>usbclient/</code></td>
+<td><code>usbclient</code> (prebuilt)</td>
+<td>ASUS USB client utility.</td>
+<td>USB client mode.</td>
+<td>prebuilt/unknown.</td>
+<td>prebuilt.</td>
+</tr>
+<tr>
+<td><code>usb-modeswitch/</code></td>
+<td><code>usb_modeswitch</code>, dispatcher</td>
+<td>WWAN USB mode switching.</td>
+<td>hotplug/udev/rc modem flows.</td>
+<td>N/A (upstream).</td>
+<td>udev/hotplug rules, dispatcher scripts.</td>
+</tr>
+<tr>
+<td><code>usbmode/</code></td>
+<td>usbmode</td>
+<td>Simple USB mode switching utility.</td>
+<td>USB/modem insertion.</td>
+<td>minimal.</td>
+<td>CLI/device operations.</td>
+</tr>
+<tr>
+<td><code>hotplug2/</code></td>
+<td><code>hotplug2</code></td>
+<td>Hotplug event daemon.</td>
+<td>rc start/stop; kernel events trigger rule actions.</td>
+<td>N/A directly.</td>
+<td>netlink hotplug events, fork/exec rule actions, pid.</td>
+</tr>
+<tr>
+<td><code>udev/</code>, <code>udev-173/</code></td>
+<td>udevd/udevadm</td>
+<td>Device manager/rules.</td>
+<td>device node creation, hotplug.</td>
+<td>N/A directly.</td>
+<td>netlink uevents, udev sockets/rules.</td>
+</tr>
+<tr>
+<td><code>samba-3.5.8/</code>, <code>samba-3.6.x_opwrt/</code>, <code>sambaclient/</code></td>
+<td>smbd/nmbd/smbclient</td>
+<td>SMB/CIFS file sharing/client.</td>
+<td>rc/usb.c start/stop; libdisk smb.conf generation; Avahi.</td>
+<td><code>enable_samba</code>, <code>st_samba_*</code>, <code>acc_*</code>, <code>smbd_cset</code>.</td>
+<td>notify_rc, pid checks, smb.conf, signals.</td>
+</tr>
+<tr>
+<td><code>vsftpd/</code>, <code>vsftpd-3.x/</code></td>
+<td><code>vsftpd</code></td>
+<td>FTP server.</td>
+<td>rc/usb.c start_ftpd; libdisk accounts.</td>
+<td><code>enable_ftp</code>, <code>st_ftp_mode/force</code>, <code>acc_*</code>.</td>
+<td>notify_rc, pid, SIGHUP/kill, <code>/etc/vsftpd.conf</code>.</td>
+</tr>
+<tr>
+<td><code>minidlna/</code></td>
+<td><code>minidlna</code></td>
+<td>DLNA media server.</td>
+<td>rc USB/media flow.</td>
+<td><code>dms_*</code>, <code>territory_code</code>, <code>CoBrand</code>.</td>
+<td>config/db files, process control, filesystem scan.</td>
+</tr>
+<tr>
+<td><code>nfs-utils-1.3.4/</code></td>
+<td>rpc.nfsd/exportfs/mountd</td>
+<td>NFS server utilities.</td>
+<td>rc/usb.c start_nfsd.</td>
+<td><code>nfsd_enable</code>, export/share keys.</td>
+<td>kernel nfsd RPC, <code>/proc/fs/nfsd</code>, <code>/etc/exports</code>, exportfs.</td>
+</tr>
+<tr>
+<td><code>ntfs-3g/</code></td>
+<td>ntfs-3g</td>
+<td>NTFS userspace driver/tools.</td>
+<td>rc mount path.</td>
+<td><code>usb_fs_ntfs</code>, <code>usb_fs_ntfs_sparse</code>, <code>usb_ntfs_opt</code>.</td>
+<td>mount/FUSE.</td>
+</tr>
+<tr>
+<td><code>tuxera/</code></td>
+<td>Tuxera fs drivers</td>
+<td>Proprietary filesystem stack.</td>
+<td>rc mount/fs, build-gated.</td>
+<td>fs-related USB keys (build-gated).</td>
+<td>kernel modules/userspace tools (prebuilt/proprietary).</td>
+</tr>
+<tr>
+<td><code>e2fsprogs/</code></td>
+<td>mkfs/fsck/tune2fs</td>
+<td>ext filesystem utilities.</td>
+<td>disk formatting/checking.</td>
+<td>N/A.</td>
+<td>CLI tools.</td>
+</tr>
+<tr>
+<td><code>mtd-utils/</code>, <code>mtd/</code></td>
+<td>mtd/ubi tools</td>
+<td>Flash/MTD/UBI maintenance.</td>
+<td>firmware upgrade, JFFS/flash.</td>
+<td>N/A.</td>
+<td><code>/dev/mtd*</code>, UBI, CLI.</td>
+</tr>
+<tr>
+<td><code>webdav_client/</code></td>
+<td><code>webdav_client</code></td>
+<td>WebDAV/cloud sync client.</td>
+<td>AiCloud/WebDAV features.</td>
+<td>webdav/cloud sync keys.</td>
+<td>nvram/shared libs, pidfiles/config.</td>
+</tr>
+<tr>
+<td><code>asuswebstorage/</code></td>
+<td><code>asuswebstorage</code></td>
+<td>ASUS WebStorage client.</td>
+<td>cloud sync/backup UI.</td>
+<td>cloud credential/settings keys.</td>
+<td>curl/openssl, config files, process control.</td>
+</tr>
+<tr>
+<td><code>dropbox_client/</code></td>
+<td><code>dropbox_client</code> (prebuilt)</td>
+<td>Dropbox sync client.</td>
+<td>cloud sync feature.</td>
+<td>prebuilt/unknown.</td>
+<td>prebuilt process.</td>
+</tr>
+<tr>
+<td><code>lighttpd-1.4.39/</code></td>
+<td><code>lighttpd</code></td>
+<td>HTTP/WebDAV server for storage/UI features.</td>
+<td>rc start_webdav; libdisk webdav conf.</td>
+<td><code>st_webdav_mode</code>, webdav enable/settings.</td>
+<td>HTTP/WebDAV sockets, pid/signal, generated config.</td>
+</tr>
+<tr>
+<td><code>ftpclient/</code></td>
+<td>ftpclient</td>
+<td>FTP transfer utility.</td>
+<td>web UI/rc/scripts.</td>
+<td>caller-provided.</td>
+<td>CLI/process.</td>
+</tr>
+<tr>
+<td><code>netatalk-3.0.5/</code></td>
+<td>afpd/netatalk</td>
+<td>AFP/Time Machine support.</td>
+<td>rc timemachine/afpd/avahi.</td>
+<td><code>timemachine_enable</code>, <code>daapd_enable</code>.</td>
+<td>Avahi service files, daemons, pid checks.</td>
+</tr>
+<tr>
+<td><code>diskdev_cmds-332.14/</code></td>
+<td>disk/fs utils</td>
+<td>Disk/filesystem utilities (HFS/Apple-related).</td>
+<td>disk management.</td>
+<td>N/A.</td>
+<td>CLI tools.</td>
+</tr>
+<tr>
+<td><code>LPRng/</code></td>
+<td>lpd/print spooler</td>
+<td>USB printer sharing/LPD.</td>
+<td>USB printer/U2EC busy coordination.</td>
+<td><code>lprng_baseport</code>, <code>lpnrg_lpdport</code>, <code>MFP_busy</code>, <code>u2ec_busyip</code>, <code>lan_ipaddr*</code>.</td>
+<td>TCP LPD sockets, NVRAM busy-state coordination.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="vpn-security-and-dpi">VPN, Security, and DPI</h2>
+<figure class="gm-diagram" role="group" aria-label="Architecture diagram" tabindex="0"><pre class="mermaid">flowchart LR
+    classDef proprietary fill:#fff5f5,stroke:#c92a2a,stroke-width:2px,color:#111;
+    classDef external fill:#f8f9fa,stroke:#495057,color:#111;
+
+    RC[&quot;rc services/vpn/wireguard/ipsec\nSecurity/VPN/DPI orchestrator&quot;]
+    NVRAM[&quot;NVRAM config bus\nvpn_*, wgn*/wgs*, ipsec_*, bwdpi_*, wrs_*, snmp*, tor_*&quot;]
+    HTTPD[&quot;httpd/UI\nConfig/status pages&quot;]
+    KERN[&quot;Kernel netfilter/xfrm/netlink/WireGuard&quot;]:::external
+    EXT[&quot;External peers/services\nVPN peers, ACME, SNMP managers, Tor network&quot;]:::external
+
+    subgraph VPN[&quot;VPN&quot;]
+        OVPN[&quot;openvpn\nOpenVPN client/server&quot;]
+        SWAN[&quot;strongswan\nIKE/IPsec suite&quot;]
+        WG[&quot;wireguard-tools\nwg/wg-quick userspace&quot;]
+        IPSEC[&quot;rc_ipsec glue\nIPsec config generation&quot;]
+    end
+
+    subgraph DPI[&quot;DPI / Protection&quot;]
+        BWDPI[&quot;bwdpi_source\nTrend Micro DPI/AiProtection engines&quot;]:::proprietary
+        URLF[&quot;urlfilterd\nNFQUEUE URL filter daemon&quot;]
+        PTSRV[&quot;protect_srv/ptcsrv\nAiProtection service&quot;]:::proprietary
+    end
+
+    subgraph SEC[&quot;Security / Crypto / Mgmt&quot;]
+        ACME[&quot;acme.sh\nACME/Let's Encrypt cert issuance&quot;]
+        SSL[&quot;openssl-1.1/3.5/compat\nTLS/crypto libraries&quot;]
+        SNMP[&quot;net-snmp\nSNMP agent&quot;]
+        TOR[&quot;tor\nTor anonymity daemon&quot;]
+    end
+
+    HTTPD --&gt;|&quot;reads/writes VPN/DPI/security settings&quot;| NVRAM
+    HTTPD --&gt;|&quot;notify_rc apply/restart&quot;| RC
+    RC --&gt;|&quot;start/stop/configure OpenVPN&quot;| OVPN
+    RC --&gt;|&quot;start/stop/configure strongSwan&quot;| SWAN
+    RC --&gt;|&quot;start/stop/configure WireGuard&quot;| WG
+    RC --&gt;|&quot;generate IPsec config, start/stop&quot;| IPSEC
+    RC --&gt;|&quot;start/stop bwdpi checks/services&quot;| BWDPI
+    RC --&gt;|&quot;start/stop URL filter rules/daemon&quot;| URLF
+    RC --&gt;|&quot;start/stop protection service&quot;| PTSRV
+    RC --&gt;|&quot;run cert issuance/renewal&quot;| ACME
+    RC --&gt;|&quot;start/stop snmpd, generate snmpd.conf&quot;| SNMP
+    RC --&gt;|&quot;start/stop tor&quot;| TOR
+
+    OVPN &lt;--&gt;|&quot;writes vpn_*_errno/state, reads vpn_* config&quot;| NVRAM
+    WG &lt;--&gt;|&quot;reads wgn*/wgs* keys&quot;| NVRAM
+    SWAN &lt;--&gt;|&quot;reads ipsec_*/ca/profile keys&quot;| NVRAM
+    IPSEC --&gt;|&quot;generates strongSwan/ipsec config&quot;| SWAN
+    BWDPI &lt;--&gt;|&quot;reads bwdpi_*/sig_*/wrs_*/qos_*&quot;| NVRAM
+    SNMP &lt;--&gt;|&quot;reads snmpd_enable/v3_*/community/sys* keys&quot;| NVRAM
+
+    OVPN --&gt;|&quot;TUN/TAP, routes, netfilter hooks&quot;| KERN
+    SWAN --&gt;|&quot;xfrm policies/state, VICI/control&quot;| KERN
+    WG --&gt;|&quot;WireGuard netlink, ip/iptables/ip6tables&quot;| KERN
+    URLF --&gt;|&quot;NFQUEUE packet verdicts, /var/url_list&quot;| KERN
+    BWDPI --&gt;|&quot;netfilter/conntrack hooks, signature DB&quot;| KERN
+    OVPN --&gt;|&quot;VPN tunnels&quot;| EXT
+    SWAN --&gt;|&quot;IKE/IPsec tunnels&quot;| EXT
+    WG --&gt;|&quot;WireGuard tunnels&quot;| EXT
+    ACME --&gt;|&quot;ACME protocol/cert challenges&quot;| EXT
+    SNMP --&gt;|&quot;SNMP queries/traps&quot;| EXT
+    TOR --&gt;|&quot;Tor network circuits&quot;| EXT
+    SSL --&gt;|&quot;TLS/crypto API&quot;| OVPN
+    SSL --&gt;|&quot;TLS/crypto API&quot;| HTTPD
+    SSL --&gt;|&quot;TLS/crypto API&quot;| ACME</pre></figure>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Application(s)</th>
+<th>Purpose</th>
+<th>Key connections</th>
+<th>NVRAM keys/prefixes</th>
+<th>IPC / bus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>openvpn/</code></td>
+<td><code>openvpn</code></td>
+<td>OpenVPN client/server.</td>
+<td>rc/openvpn.c, vpn.c, ovpn.c; firewall/routes/DNS.</td>
+<td><code>vpn_*_errno/state</code>, <code>vpn_server_unit</code>, <code>vpn_client_unit</code>, <code>vpnc_unit</code>, <code>vpn_*</code>.</td>
+<td>management/socket (upstream), pidfiles, config in /etc/openvpn/tmp, NVRAM status writes.</td>
+</tr>
+<tr>
+<td><code>strongswan/</code></td>
+<td>charon/starter/swanctl</td>
+<td>IKE/IPsec VPN suite.</td>
+<td>rc/rc_ipsec.c, firewall/xfrm.</td>
+<td><code>ipsec_*</code>, <code>ca_manage_profile</code>, profile prefixes, <code>ddns_*</code>, <code>wans_mode</code>.</td>
+<td>VICI/control socket, generated config, pidfiles, kernel xfrm/netfilter.</td>
+</tr>
+<tr>
+<td><code>wireguard-tools/</code></td>
+<td><code>wg</code>, wg-quick tools</td>
+<td>WireGuard userspace tools.</td>
+<td>rc/wireguard.c, firewall/routing/DNS.</td>
+<td><code>wgn_*</code>, <code>wgs_*</code>, vpn/wg unit keys.</td>
+<td>wg netlink, ip/iptables/ip6tables, config in /tmp/etc, notify_rc.</td>
+</tr>
+<tr>
+<td><code>bwdpi_source/</code></td>
+<td>BWDPI/DPI engines (partly prebuilt)</td>
+<td>Trend Micro DPI/AiProtection/Traffic Analyzer/QoS.</td>
+<td>rc services bwdpi checks; firewall; UI.</td>
+<td><code>bwdpi_rsa_check</code>, <code>sig_update_update</code>, <code>sig_state_flag</code>, <code>bwdpi_*</code>, <code>wrs_*</code>, <code>qos_*</code>.</td>
+<td>DPI daemons/libs, netfilter/conntrack hooks, signature DB, unix sockets/pidfiles (partly prebuilt).</td>
+</tr>
+<tr>
+<td><code>urlfilterd/</code></td>
+<td><code>urlfilterd</code></td>
+<td>URL filtering daemon via NFQUEUE.</td>
+<td>firewall/parental control rules.</td>
+<td>rule/config pushed by rc/web; minimal direct NVRAM in source.</td>
+<td>libnetfilter_queue, <code>/var/url_list</code>, daemon process.</td>
+</tr>
+<tr>
+<td><code>protect_srv/</code></td>
+<td><code>protect_srv</code>, ptcsrv helpers</td>
+<td>AiProtection/protection service (prebuilt fallback).</td>
+<td>BWDPI, nt_center, sqlite.</td>
+<td>nvram via libs; protection settings.</td>
+<td>unix sockets/local commands, notification center DB, pidfiles (prebuilt).</td>
+</tr>
+<tr>
+<td><code>acme.sh/</code></td>
+<td><code>acme.sh</code>, dns_asusapi.sh</td>
+<td>ACME/Let&#39;s Encrypt cert issuance/renewal.</td>
+<td>rc/web UI DDNS/LE cert flow.</td>
+<td>cert/DDNS settings via rc wrappers.</td>
+<td>shell scripts, cert files, external ACME endpoints.</td>
+</tr>
+<tr>
+<td><code>openssl-1.1/</code>, <code>openssl-3.5/</code>, <code>openssl11-compat/</code></td>
+<td>libssl/libcrypto/openssl</td>
+<td>TLS/crypto libraries and compat.</td>
+<td>httpd, lighttpd, openvpn, curl, strongswan, webdav/cloud.</td>
+<td>N/A.</td>
+<td>library/CLI, cert files.</td>
+</tr>
+<tr>
+<td><code>tor/</code></td>
+<td><code>tor</code></td>
+<td>Tor anonymity daemon.</td>
+<td>rc start_tor/service control.</td>
+<td><code>tor_*</code> (rc glue; verify exact keys).</td>
+<td>torrc, SOCKS/control ports, pidfiles.</td>
+</tr>
+<tr>
+<td><code>net-snmp*</code></td>
+<td><code>snmpd</code>, snmp tools</td>
+<td>SNMP agent.</td>
+<td>rc/snmpd.c, services.c.</td>
+<td><code>snmpd_enable</code>, <code>http_username</code>, <code>v3_*</code>, <code>roCommunity/rwCommunity</code>, <code>sysName/Location/Contact</code>.</td>
+<td>UDP/TCP SNMP sockets, generated snmpd.conf, pid/signals.</td>
+</tr>
+<tr>
+<td><code>stubby/</code>, <code>dnscrypt*</code></td>
+<td>not present in this tree</td>
+<td>DNS privacy components requested but not found as dirs.</td>
+<td>N/A.</td>
+<td>N/A.</td>
+<td>N/A.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><strong>Prebuilt/proprietary components</strong>: several dirs contain prebuilt binaries or no local source (<code>asd</code>, <code>asd2.1</code>, <code>aaews</code>, <code>wlceventd</code>, <code>wlc_nt</code>, <code>bsd</code>, <code>dhd</code>, <code>eventd</code>, <code>asus_rbd</code>, <code>networkmap</code> binaries, <code>cfg_mnt</code> binaries/libs, <code>sysstate</code>, <code>usbclient</code>, <code>dropbox_client</code>, parts of <code>protect_srv</code>/<code>bwdpi_source</code>). NVRAM/IPC details for these are inferred from Makefiles, strings, headers, and rc integration.</li>
+<li><strong>Third-party libraries</strong>: many <code>release/src/router</code> entries are upstream libraries/tools (openssl, curl, sqlite, busybox, iptables, samba, etc.). They are cataloged where they have direct router service behavior; others act as supporting dependencies.</li>
+<li><strong>NVRAM as bus</strong>: NVRAM is the dominant config bus; rc is the dominant lifecycle/orchestration bus; <code>notify_rc</code> + signals + pidfiles are the common service control mechanism.</li>
+</ul>
+<h2 id="other-router-directories-compact-inventory">Other Router Directories (compact inventory)</h2>
+<p>The table above covers major service components. The remaining directories are mostly third-party libraries, utilities, platform/prebuilt artifacts, or supporting packages. They are listed here for completeness; inspect each directory&#39;s Makefile/README/source for exact behavior.</p>
+<h3 id="librariessupport">Libraries/support</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>curl</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>dbus-1.8.8</code></td>
+<td>README.wince</td>
+</tr>
+<tr>
+<td><code>expat</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>expat-2.0.1</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>glib-2.59.0</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>jansson</code></td>
+<td>README.rst</td>
+</tr>
+<tr>
+<td><code>jansson-2.7</code></td>
+<td>README.rst</td>
+</tr>
+<tr>
+<td><code>jpeg</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>json-c</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libasc</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>libasuslog</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>libcap-ng</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libcodb</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libconfuse</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libdaemon</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libestr</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libev-4.33</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libevent-2.0.21</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libexif</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libfapi-0.1</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libfastjson</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libffi-3.0.11</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libgcrypt-1.5.1</code></td>
+<td>README.GIT</td>
+</tr>
+<tr>
+<td><code>libgdbm</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libgpg-error-1.10</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libhelper-1.4.0.2</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>libhostapi</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>libical-2.0.0</code></td>
+<td>ReadMe.txt</td>
+</tr>
+<tr>
+<td><code>libiconv-1.14</code></td>
+<td>README.djgpp</td>
+</tr>
+<tr>
+<td><code>libid3tag</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libimobiledevice-1.3.0</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libjwt</code></td>
+<td>README.cmake.md</td>
+</tr>
+<tr>
+<td><code>libletsencrypt</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>libmms-0.6.2</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>libmnl-1.0.4</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libnetfilter_conntrack-1.0.7</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libnetfilter_cttimeout-1.0.0</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libnetfilter_queue</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>libnfnetlink-1.0.1</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libnfnetlink-1.0.2</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libnl</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>libnl-bf</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libnmp</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libnss-mdns</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libogg</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libovpn</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libpasswd</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libpcap</code></td>
+<td>README.sita</td>
+</tr>
+<tr>
+<td><code>libplist-2.2.0</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libpng</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libsoup-2.41.2</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>libssh2</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libubox</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>libupnp-1.3.1</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libusb</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libusb-0.1.12</code></td>
+<td>README.in</td>
+</tr>
+<tr>
+<td><code>libusb10</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libusbmuxd-2.0.2</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>libvorbis</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>libwebapi</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>libxml2</code></td>
+<td>README.tests</td>
+</tr>
+<tr>
+<td><code>libyaml</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>ncurses-6.3</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>nettle</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>pcre-8.31</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>readline-6.2</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>sqlite</code></td>
+<td>README.txt</td>
+</tr>
+<tr>
+<td><code>talloc-2.1.1</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>traffic_limiter</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>zlib</code></td>
+<td>Makefile, README</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="network-services">Network services</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>aupnpc</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>dnsqd</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>dnsspoof</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>dproxy</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>drvlogs_scripts</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>getdns</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>httpdshared</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>miniupnpc</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>miniupnpc-new</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>ntpclient</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>openlldp</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>phddns</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>scripts</code></td>
+<td>Makefile</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="othermisc">Other/misc</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>APP-IPK</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>PMS_DBapis</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>ahs</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>asm1042</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>asusnatnl</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>aura_rgb_nt</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>aura_sw</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>aws-iot</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>batctl-2016.0</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>bled</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>bluez-5.56</code></td>
+<td>Makefile, README, prebuilt</td>
+</tr>
+<tr>
+<td><code>bonnie</code></td>
+<td>Makefile, readme.html</td>
+</tr>
+<tr>
+<td><code>bpalogin</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>btconfig</code></td>
+<td>Makefile, README, prebuilt</td>
+</tr>
+<tr>
+<td><code>calc_nvram</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>comad</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>compressed</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>Makefile, README.Menuconfig</td>
+</tr>
+<tr>
+<td><code>coovachilli</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>db-4.8.30</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>dblog</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>dhrystone</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>dupvif</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>easy-rsa</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>ecmh</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>email-3.1.3</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>ethswbox</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>ffmpeg</code></td>
+<td>Makefile, README.md</td>
+</tr>
+<tr>
+<td><code>flac</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>flash</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>flex</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>fltr</code></td>
+<td>Makefile, readme.txt</td>
+</tr>
+<tr>
+<td><code>fprobe-1.1</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>freeradius-server-3.0.0</code></td>
+<td>Makefile, README.rst</td>
+</tr>
+<tr>
+<td><code>fsmd</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>google_client</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>haveged</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>hns</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>hotplug-e2-helper</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>hub-ctrl</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>inadyn</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>inotify</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>ipaddr</code></td>
+<td>Makefile, README.md</td>
+</tr>
+<tr>
+<td><code>ivictl</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>iw</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>iwevent</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>iwinfo</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>ixia_endpoint</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>jitterentropy-rngd</code></td>
+<td>Makefile, README.md</td>
+</tr>
+<tr>
+<td><code>jq-1.7.1</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>lacp</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>lanauth</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>layer7</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>lldt</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>lltdc</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>lm-sensors-master</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>lsof</code></td>
+<td>README.lsof_4.82</td>
+</tr>
+<tr>
+<td><code>lz4</code></td>
+<td>Makefile, README.md</td>
+</tr>
+<tr>
+<td><code>lzo</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>lzo-2.10</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>mak</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>memaccess</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>ministun</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>misc</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>mt-daapd</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>nano</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>neon</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>netconf</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>nfcm</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>nmp-api</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>nuc029ctrl</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>nvram_all</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>onig-6.9.9</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>openpam</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>others</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>p910nd</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>portmap</code></td>
+<td>Makefile, README.5</td>
+</tr>
+<tr>
+<td><code>procps-3.2.8</code></td>
+<td>Makefile, README.top</td>
+</tr>
+<tr>
+<td><code>psictl</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>pstree</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>push_log</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>qmacc</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>qrencode</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>quicksec-6.0</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>reg</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>rstpd</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>rsyslog</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>rtl_bin</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>sch_cake</code></td>
+<td>README.org</td>
+</tr>
+<tr>
+<td><code>scsi-idle</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>sd-idle</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>smartsync_api</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>snooper</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>socat</code></td>
+<td>README.FIPS</td>
+</tr>
+<tr>
+<td><code>sqlCipher</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>stress</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>stress-1.x</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>sw-hw-auth</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>sysstat-10.0.3</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>taskset</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>tcpreplay</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>termcap</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>u2ec</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>uploader</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>vpmstats</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>wapp</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>wb</code></td>
+<td>Makefile, prebuilt</td>
+</tr>
+<tr>
+<td><code>wget</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>wsdd2</code></td>
+<td>Makefile, README.md</td>
+</tr>
+<tr>
+<td><code>wtfast</code></td>
+<td>Makefile</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="platformprebuilt">Platform/prebuilt</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>aqr107_image</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>arm_4916hnd</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>lltd.arm</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>sdparm-1.02</code></td>
+<td>README</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="securityvpn">Security/VPN</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bcm_sslconf</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>dropbear</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>mssl</code></td>
+<td>Makefile</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="storagesharing">Storage/sharing</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tftp</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>tftp-hpa</code></td>
+<td>Makefile, README.security</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="usbmodemmobile">USB/modem/mobile</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>comgt-0.32</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>uqmi</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>usb-gobi</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>usbmuxd-1.1.1</code></td>
+<td>README.md</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="utilitiesdebug">Utilities/debug</h3>
+<div class="gm-table-scroll" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bcm_util</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>brcmssp_util</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>busybox</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>dosfstools</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>i2c-tools-2013-12-15</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>i2c-tools-3.1.2</code></td>
+<td>Makefile, README</td>
+</tr>
+<tr>
+<td><code>iperf</code></td>
+<td>README</td>
+</tr>
+<tr>
+<td><code>iperf3</code></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>iperf3_test</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>mmc-utils</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>ookla_speedtest</code></td>
+<td>Makefile</td>
+</tr>
+<tr>
+<td><code>pciutils-3.5.0</code></td>
+<td>Makefile, README.Windows</td>
+</tr>
+<tr>
+<td><code>strace</code></td>
+<td>README-sunos4</td>
+</tr>
+<tr>
+<td><code>strace-4.5.20</code></td>
+<td>README-sunos4</td>
+</tr>
+<tr>
+<td><code>strace-4.8</code></td>
+<td>README-linux-ptrace</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>directory present</td>
+</tr>
+<tr>
+<td><code>util-linux</code></td>
+<td>README.licensing</td>
+</tr>
+</tbody></table>
+</div>
+</article><aside class="gm-dev-doc-aside"><details class="gm-dev-doc-toc-details" open><summary class="gm-eyebrow">On this page (11)</summary><nav aria-label="On this page"><ul class="gm-dev-doc-toc"><li><a href="#scope">Scope</a></li><li><a href="#diagrams">Diagrams</a></li><li><a href="#legend">Legend</a></li><li><a href="#cross-cutting-ipc-bus-mechanisms">Cross-Cutting IPC / Bus Mechanisms</a></li><li><a href="#core-control-plane">Core Control Plane</a></li><li><a href="#networking-services">Networking Services</a></li><li><a href="#wireless-and-aimesh">Wireless and AiMesh</a></li><li><a href="#usb-storage-and-apps">USB, Storage, and Apps</a></li><li><a href="#vpn-security-and-dpi">VPN, Security, and DPI</a></li><li><a href="#notes">Notes</a></li><li><a href="#other-router-directories-compact-inventory">Other Router Directories (compact inventory)</a></li></ul></nav></details><nav class="gm-dev-doc-aside-nav" aria-label="Developer docs navigation"><a href="/pr-preview/pr-18/dev-docs/">← All developer docs</a><a href="/pr-preview/pr-18/dev-docs/rc-services/">Previous: RC services</a></nav></aside></div></div></section><script type="module" src="/pr-preview/pr-18/_astro/DevDocsMermaid.astro_astro_type_script_index_0_lang.BATQivoI.js"></script></main><footer class="footer gm-footer"><div class="container"><div class="columns is-multiline"><div class="column is-4"><p class="title is-5 mb-2">GNUton&#39;s Merlin Builds</p><p class="mb-4">Merlin firmware for more ASUS routers.</p><p class="is-size-7">An independent community fork of Asuswrt-Merlin. ASUS and ROG are trademarks of ASUSTeK Computer Inc.</p></div><div class="column is-2"><p class="has-text-weight-semibold mb-3">Explore</p><ul><li class="mb-1"><a href="/pr-preview/pr-18/">Home</a></li><li class="mb-1"><a href="/pr-preview/pr-18/features/">Features</a></li><li class="mb-1"><a href="/pr-preview/pr-18/firmware/">Downloads</a></li><li class="mb-1"><a href="/pr-preview/pr-18/changelog/">Changelog</a></li><li class="mb-1"><a href="/pr-preview/pr-18/about/">About</a></li><li class="mb-1"><a href="/pr-preview/pr-18/guides/">Guides</a></li><li class="mb-1"><a href="/pr-preview/pr-18/dev-docs/">Dev docs</a></li><li class="mb-1"><a href="/pr-preview/pr-18/support/">Help</a></li></ul></div><div class="column is-3"><p class="has-text-weight-semibold mb-3">Project</p><ul><li class="mb-1"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases" target="_blank" rel="noopener">Latest releases</a></li><li class="mb-1"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton" target="_blank" rel="noopener">Source code</a></li><li class="mb-1"><a href="/pr-preview/pr-18/support/#report-a-bug">Report a bug</a></li><li class="mb-1"><a href="https://github.com/RMerl/asuswrt-merlin.ng" target="_blank" rel="noopener">Upstream Merlin</a></li></ul></div><div class="column is-3"><p class="has-text-weight-semibold mb-3">Community</p><ul><li class="mb-1"><a href="https://discord.gg/pm7q6KFSzp" target="_blank" rel="noopener">Discord chat</a></li><li class="mb-1"><a href="https://www.snbforums.com/threads/gnutons-merlin-builds-for-dsl-router-386-1_2-released.70980/" target="_blank" rel="noopener">SNBForums thread</a></li><li class="mb-1"><a href="https://retro.pizza/@gnuton" target="_blank" rel="noopener">Mastodon</a></li><li class="mb-1"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/blob/master/www/DEV.md" target="_blank" rel="noopener">Build from source notes</a></li></ul></div></div><hr><div class="gm-footer-bottom"><p class="is-size-7 mb-0">© 2026 GNUton&#39;s Merlin Builds. Project source is public.</p><p class="is-size-7 mb-0">Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> · Theme based on <a href="https://github.com/Domenico-Tenace-Open-Labs/astro-wellness" target="_blank" rel="noopener">Astro Wellness</a></p></div></div></footer><script type="module">var e=()=>window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;function t(e){if(e.dataset.counterReady===`true`)return null;let t=(e.textContent??``).trim(),n=t.match(/^([^\d-]*)(-?\d+(?:[.,]\d+)?)([^\d]*)$/);if(!n)return null;let[,r,i,a]=n,o=i.replace(/,/g,``),s=Number(o);return Number.isFinite(s)?{finalText:t,prefix:r,suffix:a,target:s,decimals:o.includes(`.`)?o.split(`.`)[1]?.length??0:0}:null}function n(e,n){let r=t(e);if(!r)return;e.dataset.counterReady=`true`;let{finalText:i,prefix:a,suffix:o,target:s,decimals:c}=r;if(s===0){e.textContent=i;return}let l=performance.now()+n*70,u=t=>{let n=Math.max(0,t-l),r=Math.min(n/1200,1),d=1-(1-r)**3,f=0+(s-0)*d,p=c>0?f.toFixed(c):Math.round(f).toString();e.textContent=`${a}${p}${o}`,r<1?requestAnimationFrame(u):e.textContent=i};e.textContent=`${a}${0 .toFixed(c)}${o}`,requestAnimationFrame(u)}function r(){let t=window;t.__gmWorldRaf=void 0;let n=document.querySelector(`.gm-particle-world`);if(!n)return;let r=Math.max(window.innerHeight*.8,1),i=e()?0:Math.min(Math.max(window.scrollY/r,0),1);n.style.setProperty(`--gm-world-progress`,i.toFixed(4))}function i(){let e=window;if(e.__gmWorldScroll&&=(window.removeEventListener(`scroll`,e.__gmWorldScroll),void 0),e.__gmWorldResize&&=(window.removeEventListener(`resize`,e.__gmWorldResize),void 0),e.__gmWorldRaf&&=(cancelAnimationFrame(e.__gmWorldRaf),void 0),!document.querySelector(`.gm-particle-world`))return;let t=()=>{e.__gmWorldRaf||=requestAnimationFrame(r)};e.__gmWorldScroll=t,e.__gmWorldResize=t,window.addEventListener(`scroll`,t,{passive:!0}),window.addEventListener(`resize`,t,{passive:!0}),r()}function a(){let t=window,r=e(),a=document.documentElement;if(a.classList.toggle(`gm-reveal-ready`,!r),a.classList.toggle(`gm-hero-ready`,!r),t.__gmRevealObserver?.disconnect(),t.__gmCounterObserver?.disconnect(),i(),r){document.querySelectorAll(`[data-reveal]`).forEach(e=>{e.classList.add(`is-revealed`)}),document.querySelectorAll(`[data-counter]`).forEach(e=>{e.dataset.counterReady=`true`});return}let o=new IntersectionObserver(e=>{e.forEach(e=>{if(!e.isIntersecting)return;let t=e.target;t.classList.add(`is-revealed`),o.unobserve(t)})},{threshold:.15,rootMargin:`0px 0px -8% 0px`});t.__gmRevealObserver=o,document.querySelectorAll(`[data-reveal]`).forEach(e=>{e.classList.contains(`is-revealed`)||o.observe(e)});let s=0,c=new IntersectionObserver(e=>{e.forEach(e=>{if(!e.isIntersecting)return;let t=e.target;c.unobserve(t),n(t,s++)})},{threshold:.35});t.__gmCounterObserver=c,document.querySelectorAll(`[data-counter]`).forEach(e=>{if(e.dataset.counterReady===`true`)return;let t=e.dataset.counterFinal;t?e.textContent=t:e.dataset.counterFinal=(e.textContent??``).trim(),c.observe(e)})}var o=window;o.__gmMotionInit||(o.__gmMotionInit=!0,document.addEventListener(`astro:after-swap`,()=>{e()||document.documentElement.classList.add(`gm-reveal-ready`,`gm-hero-ready`)}),document.addEventListener(`astro:page-load`,a)),a();</script></body></html>
