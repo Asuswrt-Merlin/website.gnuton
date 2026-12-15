@@ -186,8 +186,10 @@
   - `💾 Commit data snapshot` (`needs: build`) runs on `repository_dispatch` and `schedule`
     only. It checks out the default branch, downloads the `data-snapshots` artifact into
     `src/data`, does nothing when the JSON is unchanged, otherwise commits as
-    `github-actions[bot]` with `[skip ci]`, rebases onto the branch and pushes. It uses
-    the `data-snapshot` concurrency group.
+    `github-actions[bot]` with `[skip ci]`, rebases onto the default branch and pushes
+    with the `SNAPSHOT_TOKEN` secret (a repository-admin token that can bypass the
+    `main-protection` ruleset, because `GITHUB_TOKEN` cannot bypass rulesets and org
+    policy blocks Actions-created PRs). It uses the `data-snapshot` concurrency group.
   - `👀 Publish PR preview` (`needs: build`) runs for same-repository pull requests at
     `/<repo>/pr-preview/pr-<number>/` with `PUBLIC_IS_PREVIEW=true` (adds `noindex` and a
     preview banner) and uses `rossjrw/pr-preview-action` to deploy and comment a sticky link.

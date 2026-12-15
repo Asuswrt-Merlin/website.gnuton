@@ -47,8 +47,11 @@ flowchart TD
 - **`💾 Commit data snapshot`** runs for `repository_dispatch` and the daily schedule after
   a successful build. It checks out the default branch, downloads the `data-snapshots`
   artifact into `src/data`, and commits the two JSON files as `github-actions[bot]` with
-  `[skip ci]` when they changed. It rebases onto `origin/$GITHUB_REF_NAME` before pushing
-  and uses the `data-snapshot` concurrency group. It does not write to `gh-pages`.
+  `[skip ci]` when they changed. It rebases onto the default branch before pushing and
+  uses the `data-snapshot` concurrency group. The push authenticates with the
+  `SNAPSHOT_TOKEN` repository secret (a repository-admin token that can bypass the
+  `main-protection` ruleset) because `GITHUB_TOKEN` cannot bypass rulesets and org policy
+  disallows Actions-created pull requests. It does not write to `gh-pages`.
 - **`👀 Publish PR preview`** runs for same-repository pull requests. Fork PRs still get
   the read-only build job, but they do not get a preview because the deploy action needs a
   write token.
