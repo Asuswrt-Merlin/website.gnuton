@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T10:42:23.579Z",
+  "generatedAt": "2026-12-16T04:44:57.497Z",
   "repository": "Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton",
   "releases": 161,
-  "releaseDownloads": 334246,
+  "releaseDownloads": 334525,
   "firstRelease": "2019-04-01T18:46:10Z",
-  "stars": 2434,
-  "forks": 158,
+  "stars": 2433,
+  "forks": 157,
   "latestRelease": {
     "tag": "3006.102.10_1-gnuton1_beta2",
     "name": "3006.102.10_1-gnuton1_beta2",
