@@ -23,15 +23,222 @@
           banner.hidden = true;
         }
       } catch (error) {}
-    </script><script type="module">var e=`gm-dismissed-release`,t=()=>{let t=document.querySelector(`[data-release-banner]`);if(!t)return;let n=null;try{n=localStorage.getItem(e)}catch{}t.hidden=n!==null&&n===t.dataset.releaseTag};document.addEventListener(`click`,t=>{let n=t.target;if(!(n instanceof Element))return;let r=n.closest(`[data-release-banner-dismiss]`);if(!r)return;let i=r.closest(`[data-release-banner]`),a=i?.dataset.releaseTag;if(i&&a){try{localStorage.setItem(e,a)}catch{}i.hidden=!0}}),document.addEventListener(`astro:page-load`,t),t();</script><main id="main-content"><section class="section gm-section"><div class="container"><nav class="gm-changelog-breadcrumb" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><a href="/changelog/#3004">3004</a><span aria-hidden="true">/</span><span aria-current="page">3004.388.13_2-gnuton1</span></nav><header class="gm-changelog-release-head"><p class="gm-eyebrow mb-2">WiFi 6 · 3004</p><h1 class="title is-1 mb-3">3004.388.13_2-gnuton1</h1><p class="gm-changelog-release-meta"><span>Published <time datetime="2026-12-25T10:50:29.000Z">December 25, 2026</time></span><span class="gm-changelog-badge">Stable</span><span class="gm-changelog-badge gm-changelog-badge--new">New</span></p><p class="gm-changelog-release-source">Source: <a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton" target="_blank" rel="noopener">Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton</a>.</p></header><div class="gm-changelog-release-layout"><article class="gm-prose"><div><ul>
+    </script><script type="module">var e=`gm-dismissed-release`,t=()=>{let t=document.querySelector(`[data-release-banner]`);if(!t)return;let n=null;try{n=localStorage.getItem(e)}catch{}t.hidden=n!==null&&n===t.dataset.releaseTag};document.addEventListener(`click`,t=>{let n=t.target;if(!(n instanceof Element))return;let r=n.closest(`[data-release-banner-dismiss]`);if(!r)return;let i=r.closest(`[data-release-banner]`),a=i?.dataset.releaseTag;if(i&&a){try{localStorage.setItem(e,a)}catch{}i.hidden=!0}}),document.addEventListener(`astro:page-load`,t),t();</script><main id="main-content"><section class="section gm-section"><div class="container"><nav class="gm-changelog-breadcrumb" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><a href="/changelog/#3004">3004</a><span aria-hidden="true">/</span><span aria-current="page">3004.388.13_2-gnuton1</span></nav><header class="gm-changelog-release-head"><p class="gm-eyebrow mb-2">WiFi 6 · 3004</p><h1 class="title is-1 mb-3">3004.388.13_2-gnuton1</h1><p class="gm-changelog-release-meta"><span>Published <time datetime="2026-12-25T10:50:29.000Z">December 25, 2026</time></span><span class="gm-changelog-badge">Stable</span><span class="gm-changelog-badge gm-changelog-badge--new">New</span></p><p class="gm-changelog-release-source">Source: <a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton" target="_blank" rel="noopener">Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton</a>.</p></header><div class="gm-changelog-release-layout"><article class="gm-prose"><div><h3>GNUton-specific changes</h3>
+<ul>
 <li>UPDATED: Upstream code to 3004.388.13_2</li>
-<li>UPDATED: Merged GPL 388_25817</li>
-<li>UPDATED: GNUton models to OpenSSL 3.5</li>
-<li>NEW: Asuswrt 6 web UI appearance modes and light/Black skin</li>
-<li>NEW: NFS kernel modules for DSL-AX82U</li>
-<li>CHANGED: Restored VPN Director and VPN Status tabs in TUF UI</li>
-<li>CHANGED: Enabled sch_cake modules on 5.04 HND models</li>
-<li>FIXED: Accept generated VIF MACs on 5.04 HND models</li>
-<li>FIXED: Asuswrt 6 dashboard, header, AiMesh and Guest Network layout issues</li>
+<li>UPDATED: Merged GPL 388_25817 prebuilt binaries for GNUton models</li>
+<li>UPDATED: Migrated GNUton models to OpenSSL 3.5</li>
+<li>NEW: Asuswrt 6 web UI appearance modes: Legacy, Asuswrt 6 (light) and Asuswrt 6 Black</li>
+<li>NEW: NFS kernel modules for DSL-AX82U (63178 target) (#1080)</li>
+<li>CHANGED: Restored VPN Director and VPN Status tabs in TUF UI (#1073/#1074)</li>
+<li>CHANGED: Enabled sch_cake and related CAKE modules on 5.04 HND models (#1043)</li>
+<li>CHANGED: Disabled AiCloud 2.0 build flags globally (#972)</li>
+<li>CHANGED: Disabled unused UPnP port mapping cleanup by default to stop valid mappings being removed (#986)</li>
+<li>CHANGED: Updated firmware updater feed URL, GNUton/beta version comparison and release note filename (#1057)</li>
+<li>FIXED: Accept generated VIF/MBSS MAC addresses on RT-AX82U_V2, RT-AX58U_V2, TUF-AX3000_V2 and RT-AX5400, fixing AiMesh node clients on the fronthaul (#1082, #891)</li>
+<li>FIXED: Honor the STP setting on RT-AX82U, RT-AX82U_V2, DSL-AX82U and other RTCONFIG_NEW_PHYMAP models (#950)</li>
+<li>FIXED: Enabled CONFIG_ADVISE_SYSCALLS on HND kernels for madvise/fadvise userspace applications (#955)</li>
+<li>FIXED: PyList_SetItem reference counting in bundled libxml2 Python bindings (#958)</li>
+<li>FIXED: Asuswrt 6 theme layout issues on dashboard, header/language picker, AiMesh location row, firewall grids and legacy firmware action rows (#1084, #1088)</li>
+<li>BUILD: Aligned shared Ookla helpers and httpd hooks with GPL 388_25817, kept x86-64 host tools for 5.04 targets, hardened CI, and moved release metadata and update feed to the self-contained 3004 repository</li>
+</ul>
+<p>3004.388.13_2 (11-Dec-2026)</p>
+<ul>
+<li><p>NOTE: the Asuswrt-Merlin project and its related repos,
+  including Gnuton&#39;s, were moved to a new Github
+  Organization called Asuswrt-Merlin.
+
+  <a href="https://github.com/Asuswrt-Merlin" target="_blank" rel="noopener">https://github.com/Asuswrt-Merlin</a>
+
+  There is also a new am-buildtools repo that contains
+  the previous build/merge scripts, as well
+  as new Docker containers used to compile the firmware
+</p>
+</li>
+<li><p>NOTE: Asuswrt-Merlin releases are now PGP-signed.</p>
+</li>
+<li><p>UPDATED: OpenSSL to 3.5.10.</p>
+</li>
+<li><p>UPDATED: OpenVPN to 2.7.10.</p>
+</li>
+<li><p>UPDATED: Tor to 0.4.9.17</p>
+</li>
+<li><p>UPDATED: zlib to 1.3.2 (ported from 388_25817)</p>
+</li>
+<li><p>UPDATED: CA bundle (removing the emSign signing certs)</p>
+</li>
+<li><p>FIXED: Webui code injection through malicious UPnP
+   comment (andrewfader)</p>
+</li>
+<li><p>FIXED: httpd could crash on malformed AiMesh data file
+   (chrisfu)</p>
+</li>
+<li><p>FIXED: CVE-2026-139281 in the kernel.</p>
+</li>
+<li><p>FIXED: Webui injection through malicious DHCP hostname
+   (Wentian Zong)</p>
+</li>
+<li><p>FIXED: Various issues, and CVE-2021-31879, CVE-2026-15146,
+   CVE-2026-58469/58470/58471/58472 affecting wget 1.25
+   (backported from upstream wget repo by Wentian Zong)</p>
+</li>
+<li><p>FIXED: Various dnsmasq issues, many related to DNSSEC.
+   Backported fixes from upstream.</p>
+</li>
+<li><p>FIXED: Webui script injection on Wireless Log page
+   (Wentian Zong)</p>
+</li>
+<li><p>FIXED: Internet Speed iframe might have the wrong height
+   (backported fix from 102_40585)</p>
+</li>
+</ul>
+<p>3004.388.13 (7-Nov-2026)</p>
+<ul>
+<li>NEW: Migrated all devices to OpenSSL 3.5.
+ To work around closed source components linked against
+ OpenSSL 1.1.1, a shim was developped to pretend being
+ the openssl 1.1.1 library, redirecting calls to the
+ actual 3.5.x library.  A similar shim for 1.0.0.0 was
+ also implemented for WTFast.  (RSDNTWK)</li>
+<li>NEW: IPv6 support in Tor.  Previously, any IPv6 traffic
+ would leak outside of the proxy.  (Claude)</li>
+<li>UPDATED: amtm to 7.0. (decoderman)</li>
+<li>UPDATED: tor to 0.4.9.11.</li>
+<li>UPDATED: zoneinfo data to 2026c.</li>
+<li>UPDATED: OpenVPN to 2.7.8.</li>
+<li>UPDATED: haveged to 1.9.27.</li>
+<li>CHANGED: Tweaks to OpenVPN Server and Tor pages.  Use
+     the new CSS radio switcher instead of old
+     switcherplugin.</li>
+<li>CHANGED: Stop forcing FTP TLS to be (re-)enabled after
+     a firmware upgrade.</li>
+<li>CHANGED: Removed emSign ECC Root CA - G3 signing cert
+     from the CA bundle.</li>
+<li>FIXED: Various issues with Dual WAN failover/failback,
+   and DNS probing (TheUnboundDeveloper/Claude)</li>
+<li>FIXED: Various issues with the &quot;Internet is down&quot;
+   redirection page (TheUnboundDeveloper/Claude)</li>
+<li>FIXED: CVE-2026-107159 in miniupnpd.</li>
+<li>FIXED: Webui would stall or fail to load certain
+   elements when using Chrome on a self-signed
+   certificate. (Claude)</li>
+</ul>
+<p>3004.388.12_2 (20-Aug-2026)</p>
+<ul>
+<li>UPDATED: OpenVPN to 2.7.6.</li>
+<li>UPDATED: miniupnpd to 2.3.11.</li>
+<li>CHANGED: When downgrading an OVPN server from TLS Encrypt V2
+     mode to tls auth mode, the V2 key will be replaced
+     with an appropriate V1 key.</li>
+<li>FIXED: Cannot connect to gaming servers if a game forwards
+   a port through UPnP (3004.388.12 regression)</li>
+<li>FIXED: A couple of potential security issues in httpd and
+   ipsec cert handling</li>
+<li>FIXED: netstat-nat would return an empty list if no option
+   is selected on the Netool webui interface</li>
+</ul>
+<p>3004.388.12 (31-July-2026)</p>
+<ul>
+<li><p>NOTE: There has been important changes to OpenVPN, some
+  necessary with the update to OpenVPN 2.7.  Make
+  sure you read the details below, especially if
+  running an OpenVPN server with deprecated features
+  that have now been removed.
+</p>
+</li>
+<li><p>NEW: Added tls-crypt V2 authentication support to OpenVPN
+ servers.  Don&#39;t forget to generate a client key for
+ each client that will connect to you.  The keys can
+ be generated from the webui, after you have started
+ the server with TLS control set to &quot;Encrypt Channel
+ V2&quot;.  A new button will appear that can generate
+ a new client key each time you click on it.</p>
+</li>
+<li><p>UPDATED: Merged with GPL 388_25633.</p>
+</li>
+<li><p>UPDATED: dnsmasq to 2.93 + some backports.</p>
+</li>
+<li><p>UPDATED: OpenVPN to 2.7.5.</p>
+</li>
+<li><p>UPDATED: tor to 0.4.8.22.</p>
+</li>
+<li><p>UPDATED: curl to 8.17 (backport from 102_39848).</p>
+</li>
+<li><p>UPDATED: wget to 1.25 (backport from 102_39848).</p>
+</li>
+<li><p>UPDATED: dropbear to 2026.94.</p>
+</li>
+<li><p>UPDATED: miniupnpd to 2.3.10-g91eeeae.</p>
+</li>
+<li><p>UPDATED: haveged to 1.9.22.</p>
+</li>
+<li><p>CHANGED: Added new 2024 DNSSEC trust anchor, which will
+     start being used in October 2026.</p>
+</li>
+<li><p>CHANGED: VPN Status page can now detect running but
+     non-connected WireGuard client tunnels, and
+     report them as being in an error state.</p>
+</li>
+<li><p>CHANGED: Include two separate miniupnpd builds - with,
+     and without IGDv2 support.  Run the appropriate
+     version based on whether the user enables IGDv2
+     or not.  This is to improve compatibility, as
+     IGDv2 support is still problematic for some
+     clients, and cannot be fully disabled at
+     run time.</p>
+</li>
+<li><p>CHANGED: dhcpc-event script will now be run after the event
+     occured rather than before, allowing it to modify
+     what was applied to the router configuration.</p>
+</li>
+<li><p>CHANGED: Tweaks to temperature and last 24 traffic charts
+     (Joel Samson)</p>
+</li>
+<li><p>FIXED: Multiple minor CVE for OpenSSL 1.1: CVE-2025-68160,
+   CVE-2025-69418, CVE-2025-69419, CVE-2025-69420,
+   CVE-2025-69421, CVE-2026-22795, CVE-2026-22796,
+   CVE-2026-28387, CVE-2026-28388, CVE-2026-28389,
+   CVE-2026-7383, CVE-2026-9076, CVE-2026-34180,
+   CVE-2026-42766 and CVE-2026-45447 (backports
+   by RSDNTWK)</p>
+</li>
+<li><p>FIXED: Starting a client through VPNDirector would fail to
+   update routing rules.</p>
+</li>
+<li><p>FIXED: Security issue on the Site Survey page
+   (reported by Sasha Romijn).</p>
+</li>
+<li><p>FIXED: UPnP port forwards not working if port forwarding
+   or NAT weren&#39;t already enabled (patch from Asus)</p>
+</li>
+<li><p>FIXED: hostname missing from hosts file (regression from
+   GPL merge)</p>
+</li>
+<li><p>FIXED: ntpd stops answering after a few days (workaround
+   by restarting it every 24 hours)</p>
+</li>
+<li><p>FIXED: Option to show/hide DHCP events was missing.</p>
+</li>
+<li><p>FIXED: IPv6 DDNS update would repeat when using a custom
+   script (dave14305)</p>
+</li>
+<li><p>REMOVED: Support for secret static key authentication
+     from both OpenVPN clients and servers.  Deprecated
+     since 2.7.0, and considered outdated in terms of
+     security.</p>
+</li>
+<li><p>REMOVED: Compression support from OpenVPN server.  Update
+     your client configs if you were using it.
+     Client support is still available for backward
+     compatibility with old remote server setups,
+     but expect it to be removed from OpenVPN 2.8.
+     If for some reason you absolutely need it for
+     your server (despite the security implications),
+     you can still enable it through the Custom settings.</p>
+</li>
+<li><p>REMOVED: Some obsolete/non-working OpenVPN settings such
+     as fast-io (no longer working with 2.7) or data
+     cipher (were replaced with NCP a few years ago).</p>
+</li>
 </ul>
 </div></article><aside class="gm-changelog-release-aside"><div class="gm-notice"><strong>Before flashing.</strong> Check your exact model and hardware revision. Read the release notes and keep a recovery path available.</div><a class="button is-primary is-fullwidth" href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/tag/3004.388.13_2-gnuton1" target="_blank" rel="noopener">Download from GitHub <span aria-hidden="true">↗</span></a><a class="button gm-button-outline is-fullwidth" href="/changelog/">All releases</a><a class="button gm-button-outline is-fullwidth" href="/firmware/#wifi-6">Supported models</a></aside></div><p class="mt-6"><a class="gm-changelog-back" href="/changelog/"><span aria-hidden="true">←</span> Back to all releases</a></p></div></section></main><footer class="footer gm-footer"><div class="container"><div class="columns is-multiline"><div class="column is-4"><p class="title is-5 mb-2">GNUton&#39;s Merlin Builds</p><p class="mb-4">Merlin firmware for more ASUS routers.</p><p class="is-size-7">An independent community fork of Asuswrt-Merlin. ASUS and ROG are trademarks of ASUSTeK Computer Inc.</p></div><div class="column is-2"><p class="has-text-weight-semibold mb-3">Explore</p><ul><li class="mb-1"><a href="/">Home</a></li><li class="mb-1"><a href="/features/">Features</a></li><li class="mb-1"><a href="/firmware/">Downloads</a></li><li class="mb-1"><a href="/changelog/">Changelog</a></li><li class="mb-1"><a href="/about/">About</a></li><li class="mb-1"><a href="/guides/">Guides</a></li><li class="mb-1"><a href="/dev-docs/">Dev docs</a></li><li class="mb-1"><a href="/support/">Help</a></li></ul></div><div class="column is-3"><p class="has-text-weight-semibold mb-3">Project</p><ul><li class="mb-1"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases" target="_blank" rel="noopener">Latest releases</a></li><li class="mb-1"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton" target="_blank" rel="noopener">Source code</a></li><li class="mb-1"><a href="/support/#report-a-bug">Report a bug</a></li><li class="mb-1"><a href="https://github.com/RMerl/asuswrt-merlin.ng" target="_blank" rel="noopener">Upstream Merlin</a></li></ul></div><div class="column is-3"><p class="has-text-weight-semibold mb-3">Community</p><ul><li class="mb-1"><a href="https://discord.gg/pm7q6KFSzp" target="_blank" rel="noopener">Discord chat</a></li><li class="mb-1"><a href="https://www.snbforums.com/threads/gnutons-merlin-builds-for-dsl-router-386-1_2-released.70980/" target="_blank" rel="noopener">SNBForums thread</a></li><li class="mb-1"><a href="https://retro.pizza/@gnuton" target="_blank" rel="noopener">Mastodon</a></li><li class="mb-1"><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/blob/master/www/DEV.md" target="_blank" rel="noopener">Build from source notes</a></li></ul></div></div><hr><div class="gm-footer-bottom"><p class="is-size-7 mb-0">© 2026 GNUton&#39;s Merlin Builds. Project source is public.</p><p class="is-size-7 mb-0">Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> · Theme based on <a href="https://github.com/Domenico-Tenace-Open-Labs/astro-wellness" target="_blank" rel="noopener">Astro Wellness</a></p></div></div></footer><script type="module">var e=()=>window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;function t(e){if(e.dataset.counterReady===`true`)return null;let t=(e.textContent??``).trim(),n=t.match(/^([^\d-]*)(-?\d+(?:[.,]\d+)?)([^\d]*)$/);if(!n)return null;let[,r,i,a]=n,o=i.replace(/,/g,``),s=Number(o);return Number.isFinite(s)?{finalText:t,prefix:r,suffix:a,target:s,decimals:o.includes(`.`)?o.split(`.`)[1]?.length??0:0}:null}function n(e,n){let r=t(e);if(!r)return;e.dataset.counterReady=`true`;let{finalText:i,prefix:a,suffix:o,target:s,decimals:c}=r;if(s===0){e.textContent=i;return}let l=performance.now()+n*70,u=t=>{let n=Math.max(0,t-l),r=Math.min(n/1200,1),d=1-(1-r)**3,f=0+(s-0)*d,p=c>0?f.toFixed(c):Math.round(f).toString();e.textContent=`${a}${p}${o}`,r<1?requestAnimationFrame(u):e.textContent=i};e.textContent=`${a}${0 .toFixed(c)}${o}`,requestAnimationFrame(u)}function r(){let t=window;t.__gmWorldRaf=void 0;let n=document.querySelector(`.gm-particle-world`);if(!n)return;let r=Math.max(window.innerHeight*.8,1),i=e()?0:Math.min(Math.max(window.scrollY/r,0),1);n.style.setProperty(`--gm-world-progress`,i.toFixed(4))}function i(){let e=window;if(e.__gmWorldScroll&&=(window.removeEventListener(`scroll`,e.__gmWorldScroll),void 0),e.__gmWorldResize&&=(window.removeEventListener(`resize`,e.__gmWorldResize),void 0),e.__gmWorldRaf&&=(cancelAnimationFrame(e.__gmWorldRaf),void 0),!document.querySelector(`.gm-particle-world`))return;let t=()=>{e.__gmWorldRaf||=requestAnimationFrame(r)};e.__gmWorldScroll=t,e.__gmWorldResize=t,window.addEventListener(`scroll`,t,{passive:!0}),window.addEventListener(`resize`,t,{passive:!0}),r()}function a(){let t=window,r=e(),a=document.documentElement;if(a.classList.toggle(`gm-reveal-ready`,!r),a.classList.toggle(`gm-hero-ready`,!r),t.__gmRevealObserver?.disconnect(),t.__gmCounterObserver?.disconnect(),i(),r){document.querySelectorAll(`[data-reveal]`).forEach(e=>{e.classList.add(`is-revealed`)}),document.querySelectorAll(`[data-counter]`).forEach(e=>{e.dataset.counterReady=`true`});return}let o=new IntersectionObserver(e=>{e.forEach(e=>{if(!e.isIntersecting)return;let t=e.target;t.classList.add(`is-revealed`),o.unobserve(t)})},{threshold:.15,rootMargin:`0px 0px -8% 0px`});t.__gmRevealObserver=o,document.querySelectorAll(`[data-reveal]`).forEach(e=>{e.classList.contains(`is-revealed`)||o.observe(e)});let s=0,c=new IntersectionObserver(e=>{e.forEach(e=>{if(!e.isIntersecting)return;let t=e.target;c.unobserve(t),n(t,s++)})},{threshold:.35});t.__gmCounterObserver=c,document.querySelectorAll(`[data-counter]`).forEach(e=>{if(e.dataset.counterReady===`true`)return;let t=e.dataset.counterFinal;t?e.textContent=t:e.dataset.counterFinal=(e.textContent??``).trim(),c.observe(e)})}var o=window;o.__gmMotionInit||(o.__gmMotionInit=!0,document.addEventListener(`astro:after-swap`,()=>{e()||document.documentElement.classList.add(`gm-reveal-ready`,`gm-hero-ready`)}),document.addEventListener(`astro:page-load`,a)),a();</script></body></html>
