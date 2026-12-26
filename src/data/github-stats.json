@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-26T16:22:55.593Z",
+  "generatedAt": "2026-12-26T19:49:25.322Z",
   "repository": "Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton",
-  "releases": 165,
-  "releaseDownloads": 345773,
+  "releases": 166,
+  "releaseDownloads": 345888,
   "firstRelease": "2019-04-01T18:46:10Z",
   "stars": 2443,
   "forks": 161,
   "latestRelease": {
-    "tag": "3004.388.13_2-gnuton1",
-    "name": "3004.388.13_2-gnuton1",
-    "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/tag/3004.388.13_2-gnuton1",
-    "publishedAt": "2026-12-25T10:50:29Z",
-    "repository": "Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton",
-    "branch": "3004",
-    "prerelease": false
+    "tag": "3006.102.10_1-gnuton1_beta4",
+    "name": "3006.102.10_1-gnuton1_beta4",
+    "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/tag/3006.102.10_1-gnuton1_beta4",
+    "publishedAt": "2026-12-26T19:48:53Z",
+    "repository": "Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton",
+    "branch": "3006",
+    "prerelease": true
   }
 }
