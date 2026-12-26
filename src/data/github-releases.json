@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T17:14:33.768Z",
+  "generatedAt": "2026-12-26T16:22:55.593Z",
   "repository": "Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton",
   "releases": [
     {
@@ -16,14 +16,14 @@
           "name": "CHANGELOG",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/CHANGELOG",
           "size": 581,
-          "downloadCount": 25,
+          "downloadCount": 186,
           "sha256": "9b8a553df450b2dbc7da3c95c0c1496bb1a922dc807c9b6e1d1a5b72c5b7258b"
         },
         {
           "name": "DSL-AX82U_3004_388.13_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/DSL-AX82U_3004_388.13_2-gnuton1_puresqubi.w",
           "size": 51118100,
-          "downloadCount": 23,
+          "downloadCount": 66,
           "sha256": "21858ff147c3cd79e924dcec1a1bc3422c8fdb3a00b4b44889752dbd7f31ff63",
           "md5": "6e3d1b8b9ecfc8e696ae406ca101ca0a",
           "model": "DSL-AX82U",
@@ -33,21 +33,21 @@
           "name": "DSL-AX82U_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/DSL-AX82U_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "size": 78,
-          "downloadCount": 5,
+          "downloadCount": 10,
           "sha256": "f0881dab9cf438b19ea716ec4e81cdedee29bf63359ad28d7561c41c5abf0886"
         },
         {
           "name": "firmware-release.json",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/firmware-release.json",
           "size": 4225,
-          "downloadCount": 6,
+          "downloadCount": 9,
           "sha256": "c6c98dcf96ece13cf2db4a60ee137d73ce8ff1b1119e90c4fb68d8edf00ab044"
         },
         {
           "name": "RT-AX5400_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX5400_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "size": 55623496,
-          "downloadCount": 4,
+          "downloadCount": 16,
           "sha256": "29d1044d74e8d0ed80403e82f336f9b593b8d2a9240c1467d2fe99d61e6d6c55",
           "md5": "4dbe6e42d104fb226e2f31197abf6e2d",
           "model": "RT-AX5400",
@@ -57,14 +57,14 @@
           "name": "RT-AX5400_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX5400_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 86,
-          "downloadCount": 1,
+          "downloadCount": 2,
           "sha256": "06a441bb0d685f37797d92483328cd430a7a2dcb5e02eee04dd7b8ed3b25c08a"
         },
         {
           "name": "RT-AX58U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX58U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "size": 56391128,
-          "downloadCount": 25,
+          "downloadCount": 72,
           "sha256": "bdf85d2419224e571a746e4792c2cb7d242ccf102571e6e0826ded68be45bae3",
           "md5": "61abdb96db97fda6eae2e920a17c2c4b",
           "model": "RT-AX58U_V2",
@@ -74,14 +74,14 @@
           "name": "RT-AX58U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX58U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 88,
-          "downloadCount": 5,
+          "downloadCount": 10,
           "sha256": "2dc4dc49f59e1bbba87ac07b872d40f597203d2cfb4d6350834fe3e93e8c4f13"
         },
         {
           "name": "RT-AX82U_3004_388.13_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX82U_3004_388.13_2-gnuton1_puresqubi.w",
           "size": 51380244,
-          "downloadCount": 38,
+          "downloadCount": 104,
           "sha256": "d66d1ceadf686651c33097f490a7180885d3e7319cf332fe18290e6e5c6318db",
           "md5": "ca527b9d91dc88d13908f7e233e67d0f",
           "model": "RT-AX82U",
@@ -91,14 +91,14 @@
           "name": "RT-AX82U_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX82U_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "size": 77,
-          "downloadCount": 5,
+          "downloadCount": 16,
           "sha256": "fab191d069f050c1e53b8019d34c89b98e19334f19b3be40522b03aa74c41b03"
         },
         {
           "name": "RT-AX82U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX82U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "size": 57560580,
-          "downloadCount": 5,
+          "downloadCount": 20,
           "sha256": "ada76ecc6e0a3aac3c0ce8630c140c0ca8529687a356004bfd8fa5d2cd1d12d5",
           "md5": "90f057f9b5a2e5cb20ce809b8da76948",
           "model": "RT-AX82U_V2",
@@ -108,14 +108,14 @@
           "name": "RT-AX82U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX82U_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 88,
-          "downloadCount": 2,
+          "downloadCount": 4,
           "sha256": "89440f59a7369eec652001d014515835619afa7285983ae906515c925c06612c"
         },
         {
           "name": "RT-AX92U_3004_388.13_2-gnuton1_ubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX92U_3004_388.13_2-gnuton1_ubi.w",
           "size": 80871444,
-          "downloadCount": 21,
+          "downloadCount": 67,
           "sha256": "b749384c07ca351461f2a26c9a45c62e9dac1bab758e012083b23203531e450d",
           "md5": "12cb112d2835493d354378b5c88849d2",
           "model": "RT-AX92U",
@@ -125,14 +125,14 @@
           "name": "RT-AX92U_3004_388.13_2-gnuton1_ubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX92U_3004_388.13_2-gnuton1_ubi.w.md5",
           "size": 71,
-          "downloadCount": 9,
+          "downloadCount": 24,
           "sha256": "3590ef92a298be921b1b03b03a5ef1d364ff6195af5ae72b66c91584f79584f9"
         },
         {
           "name": "RT-AX95Q_3004_388.13_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX95Q_3004_388.13_2-gnuton1_puresqubi.w",
           "size": 54525972,
-          "downloadCount": 22,
+          "downloadCount": 89,
           "sha256": "0ef68c3789fb59a3dd7127f1a49c0f4f13654772a7f4cb68677c2e6385b6a6fe",
           "md5": "a6f54d9068f85ec5f8870adc9ff6aded",
           "model": "RT-AX95Q",
@@ -142,14 +142,14 @@
           "name": "RT-AX95Q_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AX95Q_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "size": 77,
-          "downloadCount": 10,
+          "downloadCount": 23,
           "sha256": "0af0d3e74c2057df8011c001dfe6c81fbae24d28289d1599b13aa948995c885d"
         },
         {
           "name": "RT-AXE95Q_3004_388.13_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AXE95Q_3004_388.13_2-gnuton1_puresqubi.w",
           "size": 53477396,
-          "downloadCount": 8,
+          "downloadCount": 14,
           "sha256": "d71b621684d873527c0b90a20bbb000fb9e67b8909feb66bcb8f351a48673a18",
           "md5": "68814f610ae0bbda4d7271193ab8036e",
           "model": "RT-AXE95Q",
@@ -159,21 +159,21 @@
           "name": "RT-AXE95Q_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/RT-AXE95Q_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "size": 78,
-          "downloadCount": 3,
+          "downloadCount": 5,
           "sha256": "049dfc5dcfffebe29f39d2f2b74fa76af24b5260ec5ceabd9d81291fae61f35e"
         },
         {
           "name": "SHA256SUMS",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/SHA256SUMS",
           "size": 1599,
-          "downloadCount": 16,
+          "downloadCount": 27,
           "sha256": "174e5e987454c5e1f8f527f52e6a495c7acf1bb77fb6f77b3b9d5e2b3df55f9d"
         },
         {
           "name": "TUF-AX3000_3004_388.13_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_3004_388.13_2-gnuton1_puresqubi.w",
           "size": 50593812,
-          "downloadCount": 5,
+          "downloadCount": 14,
           "sha256": "09d751a18dcaa658b1a18cf5c77d2b680d623a34ead927206afad4cc73890507",
           "md5": "24ee0d36aaeccd3e627be6813f69f4fa",
           "model": "TUF-AX3000",
@@ -183,14 +183,14 @@
           "name": "TUF-AX3000_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "size": 79,
-          "downloadCount": 1,
+          "downloadCount": 3,
           "sha256": "d073388e6bf56472ff3eadc812efd69ee9c6d720118f473a9b361e6e93112641"
         },
         {
           "name": "TUF-AX3000_3004_388.13_2-gnuton1_tuf_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_3004_388.13_2-gnuton1_tuf_puresqubi.w",
           "size": 50987028,
-          "downloadCount": 2,
+          "downloadCount": 4,
           "sha256": "d4c4facb9e6acba2215f4378ee58b6a716344f537932b9bf2ff0fcd8fb2cb2ab",
           "md5": "127f938d31273a76fef59d984b58b5ec",
           "model": "TUF-AX3000",
@@ -207,7 +207,7 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb",
           "size": 56671396,
-          "downloadCount": 25,
+          "downloadCount": 51,
           "sha256": "822adc7acb80f0465b92016e88e5eaa0dc68d5caa9a6dc3b4d90538eb84f5fe9",
           "md5": "66c48735464b269613515e169cf2c382",
           "model": "TUF-AX3000_V2",
@@ -217,14 +217,14 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_V2_3004_388.13_2-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 90,
-          "downloadCount": 4,
+          "downloadCount": 10,
           "sha256": "6fa807a81bb3c5d2e1ae2b266dec4c517e04bfafcecc1d250ecdc0cf36a96be1"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_V2_3004_388.13_2-gnuton1_tuf_nand_squashfs.pkgtb",
           "size": 57154724,
-          "downloadCount": 16,
+          "downloadCount": 40,
           "sha256": "0b7b3fee6acbe31ed1d890d8c9f233b283d65c66062de7b6bb32f754413ece13",
           "md5": "13ca72ee9dab1753413dbdf9c3266e6d",
           "model": "TUF-AX3000_V2",
@@ -234,14 +234,14 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX3000_V2_3004_388.13_2-gnuton1_tuf_nand_squashfs.pkgtb.md5",
           "size": 94,
-          "downloadCount": 2,
+          "downloadCount": 5,
           "sha256": "d07a6728e943da68d6f8d3edadc10a098ee3a31a0479722c1b432e87526e056d"
         },
         {
           "name": "TUF-AX5400_3004_388.13_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX5400_3004_388.13_2-gnuton1_puresqubi.w",
           "size": 50987028,
-          "downloadCount": 9,
+          "downloadCount": 32,
           "sha256": "2428d6f5d80c4b00fb0a4eba910af57a8e58f6334769d442531231a3e499f4ca",
           "md5": "2879d32d4511282e5569246896805b90",
           "model": "TUF-AX5400",
@@ -251,14 +251,14 @@
           "name": "TUF-AX5400_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX5400_3004_388.13_2-gnuton1_puresqubi.w.md5",
           "size": 79,
-          "downloadCount": 2,
+          "downloadCount": 10,
           "sha256": "84a11e0a224cdcce96ad27e7d7f54ed44303c0fc1cc47db0c9cab87057f16c81"
         },
         {
           "name": "TUF-AX5400_3004_388.13_2-gnuton1_tuf_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX5400_3004_388.13_2-gnuton1_tuf_puresqubi.w",
           "size": 51511316,
-          "downloadCount": 8,
+          "downloadCount": 27,
           "sha256": "6dbf4af94ba0de1c72c933be7279d7711908cfc907bc580be88a51b59061760c",
           "md5": "c000437d9b832a612c4f5c47841b22c1",
           "model": "TUF-AX5400",
@@ -268,7 +268,7 @@
           "name": "TUF-AX5400_3004_388.13_2-gnuton1_tuf_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton1/TUF-AX5400_3004_388.13_2-gnuton1_tuf_puresqubi.w.md5",
           "size": 83,
-          "downloadCount": 1,
+          "downloadCount": 5,
           "sha256": "d743d1703f896d328d3ae7236cb3953264ad77f6a5a3d83a53cf3f3b56015f44"
         }
       ]
@@ -287,7 +287,7 @@
           "name": "CHANGELOG",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/CHANGELOG",
           "size": 1511,
-          "downloadCount": 12,
+          "downloadCount": 13,
           "sha256": "a31a5cbd1421046a40c6007c6e1e3015a308ce593741873f5a12748f8210af13"
         },
         {
@@ -311,7 +311,7 @@
           "name": "firmware-release.json",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/firmware-release.json",
           "size": 4315,
-          "downloadCount": 6,
+          "downloadCount": 7,
           "sha256": "30b7ececf22babe3151c9b8e986735e2abdf88fa849b739e13ad83d33b9bacca"
         },
         {
@@ -335,7 +335,7 @@
           "name": "RT-AX58U_V2_3004_388.13_2-gnuton0_beta2_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/RT-AX58U_V2_3004_388.13_2-gnuton0_beta2_nand_squashfs.pkgtb",
           "size": 56387032,
-          "downloadCount": 23,
+          "downloadCount": 24,
           "sha256": "d7698f475232c0c95c6b8d836860cb15931ea5ae6d12aa163737b40667bda24a",
           "md5": "c012ccb3ba25fded42736b96b1a07ac6",
           "model": "RT-AX58U_V2",
@@ -386,7 +386,7 @@
           "name": "RT-AX92U_3004_388.13_2-gnuton0_beta2_ubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/RT-AX92U_3004_388.13_2-gnuton0_beta2_ubi.w",
           "size": 80871444,
-          "downloadCount": 15,
+          "downloadCount": 18,
           "sha256": "68ea7c0653692c845c0131889cef014d992e3ad732d9dde92fff212f271e7d84",
           "md5": "0ce51f4e87110be1daea179dcc15ee73",
           "model": "RT-AX92U",
@@ -396,14 +396,14 @@
           "name": "RT-AX92U_3004_388.13_2-gnuton0_beta2_ubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/RT-AX92U_3004_388.13_2-gnuton0_beta2_ubi.w.md5",
           "size": 77,
-          "downloadCount": 1,
+          "downloadCount": 2,
           "sha256": "aa732e474bb248b81fc6b83be796d27524b35c8628f78a8357d9d352f7784f9b"
         },
         {
           "name": "RT-AX95Q_3004_388.13_2-gnuton0_beta2_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/RT-AX95Q_3004_388.13_2-gnuton0_beta2_puresqubi.w",
           "size": 54525972,
-          "downloadCount": 16,
+          "downloadCount": 17,
           "sha256": "9d8c3ad2816321d671147e5d5079ef279915040d95aaa4a4549fdb95964ee8fc",
           "md5": "46c90ce9880a2f9d7eca7af4046e35f7",
           "model": "RT-AX95Q",
@@ -444,7 +444,7 @@
           "name": "TUF-AX3000_3004_388.13_2-gnuton0_beta2_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/TUF-AX3000_3004_388.13_2-gnuton0_beta2_puresqubi.w",
           "size": 50593812,
-          "downloadCount": 4,
+          "downloadCount": 5,
           "sha256": "378a144328935d5cc0299e32bed43c3824358128dc6f152cb5cfb0aa43f74ad1",
           "md5": "527b3ef8eda7ead067ad575c5a75d029",
           "model": "TUF-AX3000",
@@ -478,7 +478,7 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton0_beta2_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta2/TUF-AX3000_V2_3004_388.13_2-gnuton0_beta2_nand_squashfs.pkgtb",
           "size": 56667408,
-          "downloadCount": 10,
+          "downloadCount": 11,
           "sha256": "f696d552ef1690b81618f36de76c052295a5bd65dc0134c2002cffd5d0d687fb",
           "md5": "e3eee0ea432ae5fb1540d17ac9301c6a",
           "model": "TUF-AX3000_V2",
@@ -558,21 +558,21 @@
           "name": "CHANGELOG",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/CHANGELOG",
           "size": 412,
-          "downloadCount": 14,
+          "downloadCount": 18,
           "sha256": "a5bb779f36474ab213ed68aca9b82c912b5b9eddf576246863ffdd2849b69df7"
         },
         {
           "name": "firmware-release.json",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/firmware-release.json",
           "size": 1653,
-          "downloadCount": 12,
+          "downloadCount": 15,
           "sha256": "703da28d87c411e3befdbcb9e50e851da0cb5d12dbd0b7f5e1015e8c5ea59ede"
         },
         {
           "name": "GT-BE98_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/GT-BE98_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "size": 79524076,
-          "downloadCount": 27,
+          "downloadCount": 28,
           "sha256": "cf9420b607dd5c7631a5d5e86ffb7a28f1ec718b1d2c24cd63c674ab9d9e3260",
           "md5": "8b69bcad0c269416914862e9e1c2cd06",
           "model": "GT-BE98",
@@ -589,7 +589,7 @@
           "name": "GT-BE98_3006_102.10_1-gnuton1_beta3_rog_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/GT-BE98_3006_102.10_1-gnuton1_beta3_rog_nand_squashfs.pkgtb",
           "size": 81846508,
-          "downloadCount": 24,
+          "downloadCount": 25,
           "sha256": "9c8851dface628cdd457fd7cfd5f618e97eff1bcbfc91fe9165e32955b0a438e",
           "md5": "980c9db0d558bfc5e3c4bad6bd8af907",
           "model": "GT-BE98",
@@ -606,7 +606,7 @@
           "name": "RT-BE58U_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/RT-BE58U_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "size": 63454896,
-          "downloadCount": 16,
+          "downloadCount": 21,
           "sha256": "9929c739ab7ada7e624053e96254981248f1b61b84701a7231f459d50949492e",
           "md5": "e4d78e6968345af3669f19ce80356079",
           "model": "RT-BE58U",
@@ -616,14 +616,14 @@
           "name": "RT-BE58U_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/RT-BE58U_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb.md5",
           "size": 91,
-          "downloadCount": 4,
+          "downloadCount": 5,
           "sha256": "59f35b941132e447c083731b35592c2e95c664ae0c0f45d7e65b1ff358274ac6"
         },
         {
           "name": "RT-BE82M_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/RT-BE82M_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "size": 62169908,
-          "downloadCount": 6,
+          "downloadCount": 9,
           "sha256": "54d7f57ccee80ef84b4c40ff9eea1356e986bcbe05005818945b044221ed7053",
           "md5": "8331295ca075e63c71b0808a67707c25",
           "model": "RT-BE82M",
@@ -633,14 +633,14 @@
           "name": "RT-BE82M_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/RT-BE82M_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb.md5",
           "size": 91,
-          "downloadCount": 3,
+          "downloadCount": 4,
           "sha256": "13eca86fbb9c6ae59d80331ae4e5f0d273c78f5d38739663dbbed5df050db19a"
         },
         {
           "name": "RT-BE82U_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/RT-BE82U_3006_102.10_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "size": 63573100,
-          "downloadCount": 3,
+          "downloadCount": 4,
           "sha256": "5221a8f6f3fbc4bd47c14e67bf7e7bb31ddd54e37555c12775933ab38fbc9ceb",
           "md5": "aa087f32c96aa511cdd9037c7eb82f5b",
           "model": "RT-BE82U",
@@ -657,7 +657,7 @@
           "name": "SHA256SUMS",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta3/SHA256SUMS",
           "size": 617,
-          "downloadCount": 5,
+          "downloadCount": 6,
           "sha256": "3831c8c6ad8aa626eadbc2be61762763ed0d2f34a356affad20c312fc0b12bdb"
         }
       ]
@@ -700,7 +700,7 @@
           "name": "firmware-release.json",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta1/firmware-release.json",
           "size": 4315,
-          "downloadCount": 27,
+          "downloadCount": 28,
           "sha256": "9b53b6ed3ff1205ec73e7ea386970eec16680a8d5acac236d7fb430714eca735"
         },
         {
@@ -867,7 +867,7 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta1/TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_nand_squashfs.pkgtb",
           "size": 56659216,
-          "downloadCount": 33,
+          "downloadCount": 37,
           "sha256": "dd0d6c6ed22bd1c778fe4c1fc92830da7656cd72230dc94be81f0386e535b654",
           "md5": "c3aa6e386722e4a4c3129fa3eef2ba8c",
           "model": "TUF-AX3000_V2",
@@ -877,14 +877,14 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta1/TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_nand_squashfs.pkgtb.md5",
           "size": 96,
-          "downloadCount": 7,
+          "downloadCount": 12,
           "sha256": "2091013485011a5c6a83fd72a157e6b1bb6157d584cf6fc82184750d855526bc"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta1/TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_tuf_nand_squashfs.pkgtb",
           "size": 57146532,
-          "downloadCount": 36,
+          "downloadCount": 42,
           "sha256": "654c16aaa5c35efc80c0da956cc00c5245558957dbce196a207cc3936cb2a224",
           "md5": "c36fb8c8871667c4211b8148c2cf8cda",
           "model": "TUF-AX3000_V2",
@@ -894,7 +894,7 @@
           "name": "TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.13_2-gnuton0_beta1/TUF-AX3000_V2_3004_388.13_2-gnuton0_beta1_tuf_nand_squashfs.pkgtb.md5",
           "size": 100,
-          "downloadCount": 7,
+          "downloadCount": 12,
           "sha256": "09517584d178ea905f2e3c47d0cba2ead78532a35b01556a26b89a8c3b3ab551"
         },
         {
@@ -954,7 +954,7 @@
           "name": "firmware-release.json",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta2/firmware-release.json",
           "size": 1653,
-          "downloadCount": 30,
+          "downloadCount": 31,
           "sha256": "a659f46ec231987439c65b2bf1f99c23332ece40bf73f18dcd255ce938de89f3"
         },
         {
@@ -995,7 +995,7 @@
           "name": "RT-BE58U_3006_102.10_1-gnuton1_beta2_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta2/RT-BE58U_3006_102.10_1-gnuton1_beta2_nand_squashfs.pkgtb",
           "size": 61702248,
-          "downloadCount": 31,
+          "downloadCount": 32,
           "sha256": "2ce830f42240d822d4112b6b161bfd509b2f54a0ec54afe0715d52533818eb52",
           "md5": "36dc7ab63698f3f05d6500f88cddc996",
           "model": "RT-BE58U",
@@ -1072,7 +1072,7 @@
           "name": "firmware-release.json",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.10_1-gnuton1_beta1/firmware-release.json",
           "size": 1653,
-          "downloadCount": 49,
+          "downloadCount": 50,
           "sha256": "b4d888c4e124b63cf903639f254577d4d6f0fee2739e2b3f10c77c2cfc3519ef"
         },
         {
@@ -1190,7 +1190,7 @@
           "name": "GT-BE98_3006_102.9_1-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/GT-BE98_3006_102.9_1-gnuton1_nand_squashfs.pkgtb",
           "size": 78681280,
-          "downloadCount": 234,
+          "downloadCount": 237,
           "sha256": "16520fb8e19153c3f41f1b91b5ca7813699f07d6ec9c0686a2ca518c08c664f5",
           "md5": "169f9aa6d2246e9b886698ca029e07ce"
         },
@@ -1198,14 +1198,14 @@
           "name": "GT-BE98_3006_102.9_1-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/GT-BE98_3006_102.9_1-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 147,
-          "downloadCount": 134,
+          "downloadCount": 135,
           "sha256": "d2f06fdcaadfa416377c7c036a2bac0733468bd091279d99bd950944e1969c20"
         },
         {
           "name": "GT-BE98_3006_102.9_1-gnuton1_rog_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/GT-BE98_3006_102.9_1-gnuton1_rog_nand_squashfs.pkgtb",
           "size": 81007292,
-          "downloadCount": 139,
+          "downloadCount": 140,
           "sha256": "af100c0f04b7d2b60f007d6a81752a242b8db2874085d76209c0f440e4822190",
           "md5": "2eae054470913ccb7d44c67c00ad5c51"
         },
@@ -1213,14 +1213,14 @@
           "name": "GT-BE98_3006_102.9_1-gnuton1_rog_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/GT-BE98_3006_102.9_1-gnuton1_rog_nand_squashfs.pkgtb.md5",
           "size": 151,
-          "downloadCount": 134,
+          "downloadCount": 135,
           "sha256": "a73dbdd525c56d6047c138d7fbe1857de6eeaaf790dfed29effb0705c8eb7cd4"
         },
         {
           "name": "RT-BE82M_3006_102.9_1-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/RT-BE82M_3006_102.9_1-gnuton1_nand_squashfs.pkgtb",
           "size": 59467312,
-          "downloadCount": 73,
+          "downloadCount": 78,
           "sha256": "a60ba80aefc880ad3af203331ea73b82ae2b69b3c7b3f8284624b367fdddaa0e",
           "md5": "671ed2397edf8295035e002d8b9f8191"
         },
@@ -1228,14 +1228,14 @@
           "name": "RT-BE82M_3006_102.9_1-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/RT-BE82M_3006_102.9_1-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 148,
-          "downloadCount": 111,
+          "downloadCount": 113,
           "sha256": "4011a640b140f72f38abdbd7e838e70f35e8ce719a17ec80266715b6ca08e2ca"
         },
         {
           "name": "RT-BE82U_3006_102.9_1-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/RT-BE82U_3006_102.9_1-gnuton1_nand_squashfs.pkgtb",
           "size": 60754016,
-          "downloadCount": 85,
+          "downloadCount": 89,
           "sha256": "90869277edf7ec37ac00ebacaef5067ed8250decfe927dd94055d9617a002c2d",
           "md5": "2b2657d410f180d219070424fbc699e9"
         },
@@ -1243,7 +1243,7 @@
           "name": "RT-BE82U_3006_102.9_1-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1/RT-BE82U_3006_102.9_1-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 148,
-          "downloadCount": 109,
+          "downloadCount": 110,
           "sha256": "4274329de9ebd8acba9d02c421f2f815c8d313bf0509197a8cab7a4e704696b3"
         }
       ]
@@ -1297,7 +1297,7 @@
           "name": "RT-BE58U_3006_102.9_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3006.gnuton/releases/download/3006.102.9_1-gnuton1_beta3/RT-BE58U_3006_102.9_1-gnuton1_beta3_nand_squashfs.pkgtb",
           "size": 60677180,
-          "downloadCount": 47,
+          "downloadCount": 48,
           "sha256": "e7a01f920a8b4916684974cdec4d099a46759b1848edebc55c5d98723bdb0599"
         },
         {
@@ -1917,14 +1917,14 @@
           "name": "DSL-AX82U_3004_388.11_1-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/DSL-AX82U_3004_388.11_1-gnuton1_puresqubi.w",
           "size": 50069524,
-          "downloadCount": 1728,
+          "downloadCount": 1730,
           "sha256": "b6a0ca23b9545893cb336b95229ba50905f8ca29f609d8f033a4b172019b2063"
         },
         {
           "name": "DSL-AX82U_3004_388.11_1-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/DSL-AX82U_3004_388.11_1-gnuton1_puresqubi.w.md5",
           "size": 142,
-          "downloadCount": 346,
+          "downloadCount": 347,
           "sha256": "031bc57dcb2cb64945d7f4e9b5b19c57547f3a8cabdb1568f5176fa01bf3f526"
         },
         {
@@ -1987,21 +1987,21 @@
           "name": "RT-AX92U_3004_388.11_1-gnuton1_ubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/RT-AX92U_3004_388.11_1-gnuton1_ubi.w",
           "size": 79298580,
-          "downloadCount": 1939,
+          "downloadCount": 1940,
           "sha256": "943100b8a158d9aff5d1d563e31e70583977985e0abb189bdb9fd7c779c0ca28"
         },
         {
           "name": "RT-AX92U_3004_388.11_1-gnuton1_ubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/RT-AX92U_3004_388.11_1-gnuton1_ubi.w.md5",
           "size": 130,
-          "downloadCount": 552,
+          "downloadCount": 553,
           "sha256": "6df9e6432efdbcaa18be2bb8360683cbefed508d0898278e35bc41458763d93d"
         },
         {
           "name": "RT-AX95Q_3004_388.11_1-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/RT-AX95Q_3004_388.11_1-gnuton1_puresqubi.w",
           "size": 53739540,
-          "downloadCount": 2475,
+          "downloadCount": 2476,
           "sha256": "cdcf776606868040654020201a5aec516499efe08c4e818822dfecb607485946"
         },
         {
@@ -2022,7 +2022,7 @@
           "name": "RT-AXE95Q_3004_388.11_1-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/RT-AXE95Q_3004_388.11_1-gnuton1_puresqubi.w.md5",
           "size": 142,
-          "downloadCount": 191,
+          "downloadCount": 192,
           "sha256": "48e8d194827ef396797c7179cf1e9e25aa87c22a1a9674aa1506b81b174fc3f2"
         },
         {
@@ -2057,56 +2057,56 @@
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX3000_V2_3004_388.11_1-gnuton1_nand_squashfs.pkgtb",
           "size": 55794120,
-          "downloadCount": 1211,
+          "downloadCount": 1216,
           "sha256": "34794204343d591f11be5f91f88e1edb1b41649efaad0ec685bf192d7fee658d"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX3000_V2_3004_388.11_1-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 154,
-          "downloadCount": 344,
+          "downloadCount": 349,
           "sha256": "89dae8d9e83696f44f9330ca548556d361ba31a6254d8e09b8549c1ca6fc311d"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX3000_V2_3004_388.11_1-gnuton1_tuf_nand_squashfs.pkgtb",
           "size": 56281544,
-          "downloadCount": 1060,
+          "downloadCount": 1066,
           "sha256": "805c64b7bcc16f47caa685aaf4e1cdebd7fb9b8dc3bd5f34145b06109416a65c"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX3000_V2_3004_388.11_1-gnuton1_tuf_nand_squashfs.pkgtb.md5",
           "size": 158,
-          "downloadCount": 334,
+          "downloadCount": 340,
           "sha256": "8ccd5a144bda8cd5e35294f9e88be15ed73fc244a8d68dca678100465474f277"
         },
         {
           "name": "TUF-AX5400_3004_388.11_1-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX5400_3004_388.11_1-gnuton1_puresqubi.w",
           "size": 50200596,
-          "downloadCount": 705,
+          "downloadCount": 708,
           "sha256": "a08def1e12fd67efe0c971fb9709ebfd51ea542a24df49354be370145107088a"
         },
         {
           "name": "TUF-AX5400_3004_388.11_1-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX5400_3004_388.11_1-gnuton1_puresqubi.w.md5",
           "size": 143,
-          "downloadCount": 246,
+          "downloadCount": 248,
           "sha256": "d54482e66def3e5ce0f9ae599697080158ffd1f01b144c6aea794003faa3f03a"
         },
         {
           "name": "TUF-AX5400_3004_388.11_1-gnuton1_tuf_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX5400_3004_388.11_1-gnuton1_tuf_puresqubi.w",
           "size": 50724884,
-          "downloadCount": 766,
+          "downloadCount": 767,
           "sha256": "69a0458d7edb54a42e083029d3cb2c689c5fb9dce0339d0f245cf3b1398598a7"
         },
         {
           "name": "TUF-AX5400_3004_388.11_1-gnuton1_tuf_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton1/TUF-AX5400_3004_388.11_1-gnuton1_tuf_puresqubi.w.md5",
           "size": 147,
-          "downloadCount": 250,
+          "downloadCount": 251,
           "sha256": "773e3b08991f070899541f1e624b3d26151ee36dd7f550b6d25a6fb6d5420bf1"
         }
       ]
@@ -2272,28 +2272,28 @@
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_beta1/TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_nand_squashfs.pkgtb",
           "size": 55794720,
-          "downloadCount": 265,
+          "downloadCount": 271,
           "sha256": "5520c761dc5d726609cf4dae85228082992c439eb0d28c59a55689bceff6ca6c"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_beta1/TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_nand_squashfs.pkgtb.md5",
           "size": 160,
-          "downloadCount": 144,
+          "downloadCount": 148,
           "sha256": "36693965a717946303a6fd9460fb2df6a5d5d067bb8253e057c1db1a2aea6a4b"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_beta1/TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_tuf_nand_squashfs.pkgtb",
           "size": 56281460,
-          "downloadCount": 283,
+          "downloadCount": 289,
           "sha256": "e55145c2b2c48f40a2f1ea1e80bb9b8e6c0ed2df3f92c0a4496c2bbae6b4404a"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_beta1/TUF-AX3000_V2_3004_388.11_1-gnuton0_beta1_tuf_nand_squashfs.pkgtb.md5",
           "size": 164,
-          "downloadCount": 150,
+          "downloadCount": 154,
           "sha256": "a01f5ee56e05755192a304b947b0c1ad44927f0092e3287046363db18960f5ba"
         },
         {
@@ -2487,28 +2487,28 @@
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_alpha1/TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_nand_squashfs.pkgtb",
           "size": 55794136,
-          "downloadCount": 97,
+          "downloadCount": 101,
           "sha256": "e5271200b85e9857e4236e57755325eee65083a111a8e08741e02f7e1dc1f677"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_alpha1/TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_nand_squashfs.pkgtb.md5",
           "size": 161,
-          "downloadCount": 24,
+          "downloadCount": 27,
           "sha256": "91e0d8a19bd042403340ad62584e3a8922658fda18ceab29700726390efc0e7a"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_alpha1/TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_tuf_nand_squashfs.pkgtb",
           "size": 56281940,
-          "downloadCount": 101,
+          "downloadCount": 105,
           "sha256": "a1a781816a0581756df4c94308587b93f9f18eb37d303ba4c0e0f2f98ee30914"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.11_1-gnuton0_alpha1/TUF-AX3000_V2_3004_388.11_1-gnuton0_alpha1_tuf_nand_squashfs.pkgtb.md5",
           "size": 165,
-          "downloadCount": 24,
+          "downloadCount": 28,
           "sha256": "f8c6127a4543ee16199bedb855b4cdfda880adb9491189f569e7afa3676fee14"
         },
         {
@@ -2562,7 +2562,7 @@
           "name": "DSL-AX82U_3004_388.10_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/DSL-AX82U_3004_388.10_2-gnuton1_puresqubi.w",
           "size": 52166676,
-          "downloadCount": 1394,
+          "downloadCount": 1395,
           "sha256": "c0de3d4b8d47d169de011524d76f26c43b094a6386a713429a834df7fafc6f51"
         },
         {
@@ -2604,14 +2604,14 @@
           "name": "RT-AX82U_3004_388.10_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/RT-AX82U_3004_388.10_2-gnuton1_puresqubi.w",
           "size": 52822036,
-          "downloadCount": 1974,
+          "downloadCount": 1976,
           "sha256": "84f4ca3c526372d99bb8a4be8261e3e00dc8a03635d42579e386e8bf5429973d"
         },
         {
           "name": "RT-AX82U_3004_388.10_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/RT-AX82U_3004_388.10_2-gnuton1_puresqubi.w.md5",
           "size": 141,
-          "downloadCount": 349,
+          "downloadCount": 350,
           "sha256": "58b7bc46cdbec469289583a88a2e3840b3263ed7946dde24cb1862ee213ee70c"
         },
         {
@@ -2702,42 +2702,42 @@
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/TUF-AX3000_V2_3004_388.10_2-gnuton1_nand_squashfs.pkgtb",
           "size": 57813400,
-          "downloadCount": 944,
+          "downloadCount": 949,
           "sha256": "bc02a7409d720076cc6592308fc90e0e039fa1bfc9a71c519bc79a9ad728bafd"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/TUF-AX3000_V2_3004_388.10_2-gnuton1_nand_squashfs.pkgtb.md5",
           "size": 154,
-          "downloadCount": 209,
+          "downloadCount": 213,
           "sha256": "bf2ad9d036d3ed01d40ccb796e3f73a1ca2f94d4d2a150258dc2c3825c969b88"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/TUF-AX3000_V2_3004_388.10_2-gnuton1_tuf_nand_squashfs.pkgtb",
           "size": 58300616,
-          "downloadCount": 1004,
+          "downloadCount": 1010,
           "sha256": "d2bd8526eed4616bb719742f1dcb6083b18b7e334e2958547c2e0f2a62c42c42"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/TUF-AX3000_V2_3004_388.10_2-gnuton1_tuf_nand_squashfs.pkgtb.md5",
           "size": 158,
-          "downloadCount": 263,
+          "downloadCount": 269,
           "sha256": "50639f39c3278cbc771d211049159e8943cedf744e87dc36c1c3a7314d1345ee"
         },
         {
           "name": "TUF-AX5400_3004_388.10_2-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/TUF-AX5400_3004_388.10_2-gnuton1_puresqubi.w",
           "size": 52297748,
-          "downloadCount": 595,
+          "downloadCount": 596,
           "sha256": "a8645531312523d589dceb2816f79a0408484309d44087d85af4ebdccc6032a9"
         },
         {
           "name": "TUF-AX5400_3004_388.10_2-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton1/TUF-AX5400_3004_388.10_2-gnuton1_puresqubi.w.md5",
           "size": 143,
-          "downloadCount": 128,
+          "downloadCount": 129,
           "sha256": "9b73fb59eb2e791b7d44789a1b451eb6b29601fb172c659787eccf2585ddd301"
         },
         {
@@ -2917,28 +2917,28 @@
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton0_beta2/TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_nand_squashfs.pkgtb",
           "size": 57814152,
-          "downloadCount": 67,
+          "downloadCount": 71,
           "sha256": "79f1a5231301aac3cfa8f14336b90aa9992be9c348c7df78b8494d23643d71a7"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton0_beta2/TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_nand_squashfs.pkgtb.md5",
           "size": 160,
-          "downloadCount": 15,
+          "downloadCount": 20,
           "sha256": "86647b0e660799668bee519771dc7c1035abe49dfde5013c591ac652e8a2ad72"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton0_beta2/TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_tuf_nand_squashfs.pkgtb",
           "size": 58301920,
-          "downloadCount": 70,
+          "downloadCount": 75,
           "sha256": "7374fea8a214affe6687a1e43c17ea2a853a2b0cc6aa2c75eba2ccb0fb05e43b"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_2-gnuton0_beta2/TUF-AX3000_V2_3004_388.10_2-gnuton0_beta2_tuf_nand_squashfs.pkgtb.md5",
           "size": 164,
-          "downloadCount": 21,
+          "downloadCount": 25,
           "sha256": "c16f6a8604e8433e874e60a7982fe8f4d1641882bb035451a86d7b34308e7e6a"
         },
         {
@@ -3132,28 +3132,28 @@
           "name": "TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_0-gnuton0_beta1/TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_nand_squashfs.pkgtb",
           "size": 57813428,
-          "downloadCount": 47,
+          "downloadCount": 52,
           "sha256": "2047215698e1e2b239446dfe1ef08b893bbb8ae1c5adc0eb8550a59360b034e3"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_0-gnuton0_beta1/TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_nand_squashfs.pkgtb.md5",
           "size": 160,
-          "downloadCount": 12,
+          "downloadCount": 16,
           "sha256": "c806f8bf4b6de8ba43466be5c326245f19a87a13331df8a860d1caa96d08e8da"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_tuf_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_0-gnuton0_beta1/TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_tuf_nand_squashfs.pkgtb",
           "size": 58300668,
-          "downloadCount": 59,
+          "downloadCount": 64,
           "sha256": "28cfa03f24bff45f3ec75c392001dde6816ee11e2918cf8e87aef722a05054a9"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_tuf_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_0-gnuton0_beta1/TUF-AX3000_V2_3004_388.10_0-gnuton0_beta1_tuf_nand_squashfs.pkgtb.md5",
           "size": 164,
-          "downloadCount": 19,
+          "downloadCount": 25,
           "sha256": "1dc7db0b7e8346610a043939ac936b888e5983f47c433c5ed8303dd4b9b6dc80"
         },
         {
@@ -3492,14 +3492,14 @@
           "name": "TUF-AX3000_V2_3004_388.10_0-gnuton0_alpha3_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_0-gnuton0_alpha3/TUF-AX3000_V2_3004_388.10_0-gnuton0_alpha3_nand_squashfs.pkgtb",
           "size": 57830776,
-          "downloadCount": 45,
+          "downloadCount": 51,
           "sha256": "1e66ada5df89c7673af7bca822216ecdb0547dad8123a427df5aa37afec234e4"
         },
         {
           "name": "TUF-AX3000_V2_3004_388.10_0-gnuton0_alpha3_nand_squashfs.pkgtb.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.10_0-gnuton0_alpha3/TUF-AX3000_V2_3004_388.10_0-gnuton0_alpha3_nand_squashfs.pkgtb.md5",
           "size": 161,
-          "downloadCount": 11,
+          "downloadCount": 16,
           "sha256": "5672d77895f0ba8f2d8af733bd9d6af1344b47c3b7e0d9482ddd1103049d07f2"
         },
         {
@@ -3712,7 +3712,7 @@
           "name": "RT-AX82U_V2_3004_388.9_2-gnuton2_nand_squashfs.pkgtb",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.9_2-gnuton2/RT-AX82U_V2_3004_388.9_2-gnuton2_nand_squashfs.pkgtb",
           "size": 58721036,
-          "downloadCount": 883,
+          "downloadCount": 884,
           "sha256": "31b93cb1c8103ee82085a9cba817169ea7890e61a136cb35136bd5fa9ebc0738"
         },
         {
@@ -5569,7 +5569,7 @@
           "name": "DSL-AC68U_386.14_0-gnuton0_beta1_DSL_1.0.5.3.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/386.14_0-gnuton0_beta1/DSL-AC68U_386.14_0-gnuton0_beta1_DSL_1.0.5.3.md5",
           "size": 89,
-          "downloadCount": 137
+          "downloadCount": 138
         },
         {
           "name": "DSL-AC68U_386.14_0-gnuton0_beta1_DSL_1.0.5.3.trx",
@@ -6344,7 +6344,7 @@
           "name": "CHANGELOG",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/386.12_0-gnuton1/CHANGELOG",
           "size": 131,
-          "downloadCount": 805
+          "downloadCount": 806
         },
         {
           "name": "dsl-ac68u-build.log",
@@ -6356,13 +6356,13 @@
           "name": "DSL-AC68U_386.12_0-gnuton1_DSL_1.0.5.3.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/386.12_0-gnuton1/DSL-AC68U_386.12_0-gnuton1_DSL_1.0.5.3.md5",
           "size": 83,
-          "downloadCount": 344
+          "downloadCount": 345
         },
         {
           "name": "DSL-AC68U_386.12_0-gnuton1_DSL_1.0.5.3.trx",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/386.12_0-gnuton1/DSL-AC68U_386.12_0-gnuton1_DSL_1.0.5.3.trx",
           "size": 41087485,
-          "downloadCount": 1545,
+          "downloadCount": 1550,
           "md5": "49d7c5057be4ef37c5499d197855a159"
         },
         {
@@ -7515,7 +7515,7 @@
           "name": "TUF-AX3000_3004_388.4_0-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.4_0-gnuton1/TUF-AX3000_3004_388.4_0-gnuton1_puresqubi.w",
           "size": 50200596,
-          "downloadCount": 255
+          "downloadCount": 256
         },
         {
           "name": "TUF-AX3000_3004_388.4_0-gnuton1_tuf_puresqubi.w",
@@ -7545,7 +7545,7 @@
           "name": "TUF-AX5400_3004_388.4_0-gnuton1_tuf_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/3004.388.4_0-gnuton1/TUF-AX5400_3004_388.4_0-gnuton1_tuf_puresqubi.w",
           "size": 51118100,
-          "downloadCount": 637
+          "downloadCount": 638
         },
         {
           "name": "tuf-ax5400_tuf-build.log",
@@ -8109,13 +8109,13 @@
           "name": "RT-AX82U_388.2_2_0-gnuton1_puresqubi.w",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/388.2_2_0-gnuton1/RT-AX82U_388.2_2_0-gnuton1_puresqubi.w",
           "size": 52035604,
-          "downloadCount": 2538
+          "downloadCount": 2539
         },
         {
           "name": "RT-AX82U_388.2_2_0-gnuton1_puresqubi.w.md5",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/388.2_2_0-gnuton1/RT-AX82U_388.2_2_0-gnuton1_puresqubi.w.md5",
           "size": 131,
-          "downloadCount": 462
+          "downloadCount": 463
         },
         {
           "name": "rt-ax92u-build.log",
@@ -10977,7 +10977,7 @@
           "name": "DSL-AC68U__gnuton-snapshot-feature-repeater.trx",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/gnuton-snapshot-feature-repeater/DSL-AC68U__gnuton-snapshot-feature-repeater.trx",
           "size": 36950016,
-          "downloadCount": 867
+          "downloadCount": 868
         },
         {
           "name": "DSL-AC68U__gnuton-snapshot-feature-repeater_DSL_1.0.5.3.md5",
@@ -10989,7 +10989,7 @@
           "name": "DSL-AC68U__gnuton-snapshot-feature-repeater_DSL_1.0.5.3.trx",
           "url": "https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton/releases/download/gnuton-snapshot-feature-repeater/DSL-AC68U__gnuton-snapshot-feature-repeater_DSL_1.0.5.3.trx",
           "size": 41071101,
-          "downloadCount": 1175
+          "downloadCount": 1176
         },
         {
           "name": "dsl-ax82u-build.log",
